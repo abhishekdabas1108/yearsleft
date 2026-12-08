@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Years Left · STHYR</title>
+<meta name="claude:search" content="An interactive life-expectancy calculator by STHYR: answer 19 questions on tobacco, alcohol, diet, coffee, air pollution, weight, blood sugar, blood pressure, cholesterol, activity, sleep, stress, social ties and purpose, and see the years each answer adds or removes. A live life ruler, hourglass and factor chart update as you choose; you can download a PDF report, send feedback and sign up for more tools. Also known as a longevity quiz or lifestyle risk calculator.">
+<meta name="description" content="How many years are your habits worth? A free, evidence-weighted lifespan calculator by STHYR.">
+<meta property="og:title" content="Years Left · How many years are your habits worth?">
+<meta property="og:description" content="19 questions. Every answer shows the years it adds or takes away. A free tool by STHYR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE STHYR's calm, precise, premium energy-brand voice applied to a personal health tool
+   IDEA an instrument panel / meter: the life ruler reads your years like a storage gauge reads charge
+   PICTURE live ruler + hourglass in the night-green header; diverging factor bars in a sticky panel
+   COLOUR STHYR night #0E1F16, pine #153A26, paper #F5F3EE, sage #A9BCAE, gold #BC8D48; terracotta #C4553F for loss
+   TYPE Archivo 600 headings, Archivo 400/500 body, tracked gold eyebrow as on sthyr.in
+   LAYOUT laptop: brand bar, header band with title + result + ruler; questions left, sticky result right; feedback band; method band; footer. Phone: stacked, slim sticky result bar */
+:root{color-scheme:light dark;--night:#0E1F16;--pine:#153A26;--sage:#A9BCAE;--gold:#BC8D48;--goldd:#8A6B38;--paperc:#F5F3EE;--bg:light-dark(#F5F3EE,#0B1811);--ink:light-dark(#0E1F16,#F5F3EE);--soft:light-dark(#566c5e,#a9bcae);--card:light-dark(#ffffff,#12281c);--line:light-dark(#dcd8cc,#2c4636);--loss:#C4553F;--lossT:light-dark(#a8402c,#f08a74);--gain:#3E8F5E;--gainT:light-dark(#2d7049,#7fd1a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,Arial,"Helvetica Neue",sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Archivo,Arial,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#C4553F"/><rect width="3" height="8" fill="#d9806c"/></pattern>
+  <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3bd7e"/><stop offset="1" stop-color="#BC8D48"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+ </defs>
+ <symbol id="i-hab" viewBox="0 0 48 48"><rect x="6" y="26" width="30" height="7" rx="2" fill="#F5F3EE"/><rect x="30" y="26" width="6" height="7" fill="#C4553F"/><path d="M38 22c3-3 0-6 3-9M42 24c3-3 0-6 3-9" stroke="#A9BCAE" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M8 40h28l-3 5H11z" fill="#BC8D48"/></symbol>
+ <symbol id="i-air" viewBox="0 0 48 48"><rect x="4" y="22" width="10" height="20" fill="#A9BCAE"/><rect x="16" y="14" width="9" height="28" fill="#F5F3EE"/><rect x="27" y="26" width="14" height="16" fill="#A9BCAE"/><circle cx="14" cy="10" r="6" fill="#BC8D48"/><path d="M2 18c8-4 14 4 22 0s14 4 22 0" stroke="#C4553F" stroke-width="3" fill="none"/><path d="M2 26c8-4 14 4 22 0s14 4 22 0" stroke="#d9806c" stroke-width="2" fill="none" opacity=".8"/></symbol>
+ <symbol id="i-body" viewBox="0 0 48 48"><circle cx="24" cy="13" r="9" fill="#F5F3EE"/><path d="M10 44c0-12 6-19 14-19s14 7 14 19z" fill="#A9BCAE"/><path d="M14 36h20" stroke="#C4553F" stroke-width="3" stroke-dasharray="3 3"/><path d="M36 6c4 3 6 8 4 12-2-2-5-3-6-6" fill="#BC8D48"/></symbol>
+ <symbol id="i-move" viewBox="0 0 48 48"><circle cx="30" cy="8" r="5" fill="#F5F3EE"/><path d="M28 15l-8 10 8 6-4 12M22 24l-9 2M28 19l9 6" stroke="#A9BCAE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M36 34c0-6 6-8 9-4-1 6-6 8-9 4z" fill="#BC8D48"/></symbol>
+ <symbol id="i-mind" viewBox="0 0 48 48"><circle cx="15" cy="14" r="6" fill="#F5F3EE"/><circle cx="33" cy="14" r="6" fill="#A9BCAE"/><path d="M4 40c0-9 5-15 11-15s11 6 11 15z" fill="#F5F3EE"/><path d="M22 40c0-9 5-15 11-15s11 6 11 15z" fill="#A9BCAE"/><path d="M24 30c-3-3-7-1-5 3l5 5 5-5c2-4-2-6-5-3z" fill="#BC8D48"/></symbol>
+</svg>
+
+<style>
+.brand{background:var(--night);color:var(--paperc);border-bottom:1px solid #2c4636;padding:12px max(5vw,16px)}
+.brand .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand a.logo{display:flex;align-items:center;gap:12px;color:var(--paperc);text-decoration:none;min-height:44px}
+.brand a.logo img{height:34px;width:auto;display:block}
+.brand a.logo span{font-size:13px;color:var(--sage);border-left:1px solid #3E5B4A;padding-left:12px}
+.brand a.cta{color:var(--night);background:var(--gold);text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;letter-spacing:.04em}
+.brand a.cta:hover{background:#cf9f58}
+@media(max-width:480px){.brand a.logo span{display:none}.brand a.cta{padding:8px 12px;font-size:13px}}
+</style>
+<nav class="brand" aria-label="STHYR">
+ <div class="wrap">
+  <a class="logo" href="https://sthyr.in" title="Go to the STHYR homepage"><img src="https://sthyr.in/brand/sthyr-lockup-compact-reversed.svg" alt="STHYR" width="136" height="34"><span>Years Left · a free tool</span></a>
+  <a class="cta" href="https://sthyr.in">Explore STHYR →</a>
+ </div>
+</nav>
+
+<style>
+.top{background:var(--night);color:var(--paperc);position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:auto -10% -60% 40%;height:120%;background:radial-gradient(closest-side,rgba(188,141,72,.16),transparent);pointer-events:none}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;position:relative;z-index:1}
+.hd{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
+.eye{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#C6D2C7;margin:0 0 14px}
+.rule{width:60px;height:1px;background:var(--gold);margin:0 0 18px}
+.hd h1{font-size:clamp(34px,4.8vw,54px);max-width:15ch;text-wrap:balance}
+.hd p{margin:12px 0 0;color:#C6D2C7;max-width:52ch}
+.hd p em{color:var(--gold);font-style:normal}
+.tot{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.glass{width:92px;height:140px;flex:none}
+.big{font-size:clamp(56px,8vw,96px);white-space:nowrap}
+.tot small{display:block;color:#C6D2C7;font-size:15px}
+.netpill{display:inline-block;margin-top:6px;padding:4px 12px;font-weight:600;font-size:15px;white-space:nowrap;color:#fff}
+.cheer{margin:10px 0 0;color:#e3bd7e;font-weight:500;font-size:15px;max-width:22em}
+.ruler{position:relative;height:124px}
+.ruler svg{position:absolute;inset:0;width:100%;height:100%}
+.ruler text{font:500 13px Archivo,Arial,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:#C6D2C7}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+.sample{font-size:13px;color:#A9BCAE;margin:0}
+</style>
+<header class="top band">
+ <div class="wrap">
+  <div class="hd">
+   <div>
+    <p class="eye">Lifespan · habits · evidence</p>
+    <div class="rule"></div>
+    <h1>How many years are your habits worth?</h1>
+    <p>Answer 19 short questions. Every answer shows the years it <em>adds</em> or takes away, and the gauge below redraws as you go.</p>
+   </div>
+   <div class="tot" aria-live="polite">
+    <svg class="glass" viewBox="0 0 92 140" aria-hidden="true" id="hg"></svg>
+    <div><small>Estimated age at death</small><div class="big" id="age">—</div><span class="netpill" id="net">—</span><p class="cheer" id="cheer"></p></div>
+   </div>
+  </div>
+  <div class="ruler" id="ruler" role="img" aria-label="Life gauge showing years lived, years ahead and years lost"></div>
+  <div class="legend"><span><i style="background:#A9BCAE"></i>Years lived</span><span><i style="background:#3E8F5E"></i>Years ahead</span><span><i style="background:#C4553F"></i>Years your habits cost</span><span><i style="background:#BC8D48"></i>Gained beyond ideal</span></div>
+  <p class="sample" id="samplenote">Sample answers for an example person are loaded. Change any answer, or press “Start blank”.</p>
+ </div>
+</header>
+
+<style>
+.main .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.nav a{padding:8px 14px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:500;font-size:14px;border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--gold)}
+.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;padding:18px;background:var(--card);border:1px solid var(--line);margin-bottom:26px}
+.prof label{font-weight:600;font-size:15px;display:block}
+.prof input[type=number]{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px;min-height:44px}
+.prof input[type=range]{width:100%;accent-color:#BC8D48;margin-top:12px;min-height:30px}
+.hint{font-size:13px;color:var(--soft);margin:4px 0 0}
+.sec{margin-bottom:34px}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.ic{width:56px;height:56px;background:var(--pine);display:grid;place-items:center;flex:none}
+.ic svg{width:40px;height:40px}
+.sh h2{font-size:28px}
+.sh p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.q{padding:16px 0;border-top:1px solid var(--line)}
+.q h3{font-size:17px;line-height:1.35;letter-spacing:0;margin:0 0 4px}
+.q .why{font-size:13px;color:var(--soft);margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:44px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .15s,background .15s}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .t{flex:1;font-size:15px}
+.opt .y{font-weight:600;font-size:14px;padding:3px 10px;white-space:nowrap;background:var(--bg)}
+.opt .y.n{color:var(--lossT);background:color-mix(in srgb,var(--loss) 13%,transparent)}
+.opt .y.p{color:var(--gainT);background:color-mix(in srgb,var(--gain) 15%,transparent)}
+.opt:hover{border-color:var(--sage)}
+.opt:has(input:checked){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card));box-shadow:inset 4px 0 0 var(--gold)}
+.opt:has(input:focus-visible){outline:3px solid var(--gold)}
+.grade{font-size:12px;font-weight:500;color:var(--soft);margin-left:6px}
+.bmi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px;font-size:14px;color:var(--soft)}
+.bmi input{width:6.5em;font-size:16px;padding:8px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.bmi b{color:var(--ink)}
+</style>
+<main class="main band">
+ <div class="wrap">
+  <div>
+   <nav class="nav" aria-label="Sections" id="nav"></nav>
+   <div class="prof">
+    <div><label for="inAge">Your age</label><input id="inAge" type="number" min="18" max="99" value="45"><p class="hint">Most reliable for ages 35–65.</p></div>
+    <div><label for="inIdeal">Age with ideal habits: <span id="idealV">85</span></label><input id="inIdeal" type="range" min="78" max="92" step="1" value="85"><p class="hint">An assumption: people with all five core healthy habits reach about 85–90.</p></div>
+   </div>
+   <div id="qs"></div>
+  </div>
+
+<style>
+.panel{position:sticky;top:16px;padding:22px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold)}
+.panel h2{font-size:26px;margin-bottom:4px}
+.panel h3{font-size:19px;margin:20px 0 10px}
+.panel .sub{color:var(--soft);font-size:14px;margin:0 0 16px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.figs div{background:var(--bg);padding:10px 12px;border:1px solid var(--line)}
+.figs b{display:block;font-weight:600;font-size:24px;white-space:nowrap}
+.figs span{font-size:13px;color:var(--soft)}
+.bars{display:grid;gap:7px}
+.br{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;align-items:center;gap:8px;font-size:14px}
+.br .tr{position:relative;height:16px}
+.br .tr::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line)}
+.br .bx{position:absolute;top:0;height:16px;transition:width .35s,left .35s}
+.br .zd{position:absolute;left:50%;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--soft);opacity:.6}
+.br .v{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lev{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.lev li{background:var(--bg);border:1px solid var(--line);padding:10px 12px;font-size:14px}
+.lev li b{color:var(--lossT);white-space:nowrap}
+.lev.good li{border-color:color-mix(in srgb,var(--gain) 45%,var(--line));background:color-mix(in srgb,var(--gain) 8%,var(--card))}
+.lev.good li b{color:var(--gainT)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.btn.pri:hover{background:#cf9f58}
+.btn:disabled{opacity:.6;cursor:wait}
+.toast{font-size:13px;color:var(--soft);min-height:1.4em;margin:8px 0 0}
+.mbar{display:none}
+@media(max-width:900px){.main .wrap{grid-template-columns:minmax(0,1fr)}.panel{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:10px;padding:10px max(16px,5vw);background:var(--night);color:var(--paperc);font-weight:600;border-top:2px solid var(--gold)}.mbar a{color:var(--gold)}body{padding-bottom:64px}}
+</style>
+  <aside class="panel" id="res" aria-label="Your results">
+   <h2>Your result</h2>
+   <p class="sub">Years versus a person of your age with ideal habits.</p>
+   <div class="figs">
+    <div><b id="fNet">—</b><span>Net impact</span></div>
+    <div><b id="fRange">—</b><span>Plausible age range</span></div>
+    <div><b id="fGain">—</b><span>Could be won back</span></div>
+    <div><b id="fProt" style="color:var(--gainT)">—</b><span>Protected by your choices</span></div>
+   </div>
+   <div class="acts"><button class="btn pri" id="bPdf">Download PDF report</button><button class="btn" id="bCopy">Copy summary</button></div>
+   <p class="toast" id="toast" aria-live="polite"></p>
+   <h3>What you’re doing right</h3>
+   <ol class="lev good" id="good"></ol>
+   <h3>Your three biggest levers</h3>
+   <ol class="lev" id="lev"></ol>
+   <h3>Every factor, in years</h3>
+   <div class="bars" id="bars"></div>
+   <div class="acts"><button class="btn" id="bBlank">Start blank</button><button class="btn" id="bSample">Load sample</button><a class="btn" href="#talk">Give feedback</a></div>
+  </aside>
+ </div>
+</main>
+<div class="mbar" id="mbar"><span id="mTxt">—</span><a href="#res">See breakdown</a></div>
+
+<style>
+.talk{background:var(--pine);color:var(--paperc)}
+.talk .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:24px}
+.talk h2{font-size:30px;margin-bottom:6px}
+.talk .lead{color:#C6D2C7;margin:0 0 16px;font-size:15px}
+.fcard{background:var(--night);border:1px solid #2c4636;padding:22px;display:flex;flex-direction:column}
+.fcard form{display:grid;gap:14px;margin-top:auto}
+.fcard label{font-weight:500;font-size:15px}
+.fcard input[type=email],.fcard input[type=text],.fcard textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid #3E5B4A;background:#0a170f;color:var(--paperc);min-height:44px;margin-top:6px}
+.fcard textarea{min-height:110px;resize:vertical}
+.fcard input::placeholder,.fcard textarea::placeholder{color:#6E8878}
+.stars{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.stars button{width:46px;height:46px;border:1px solid #3E5B4A;background:#0a170f;color:#6E8878;font-size:22px;line-height:1}
+.stars button[aria-pressed=true]{color:var(--night);background:var(--gold);border-color:var(--gold)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#C6D2C7}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:#BC8D48;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{font-size:14px;min-height:1.4em;margin:0}
+.msg.ok{color:#7fd1a0}.msg.err{color:#f08a74}
+.talk .btn{border-color:var(--gold);color:var(--night);background:var(--gold);justify-self:start}
+.talk .btn:hover{background:#cf9f58}
+</style>
+<section class="talk band" id="talk">
+ <div class="wrap">
+  <div class="fcard">
+   <h2>Was this useful?</h2>
+   <p class="lead">Tell us what worked, what felt off, or what to add. We read every note.</p>
+   <form id="fbForm" novalidate>
+    <div><span style="font-weight:500;font-size:15px" id="rateL">Your rating</span><div class="stars" role="group" aria-labelledby="rateL" id="stars"></div></div>
+    <div><label for="fbText">Your feedback</label><textarea id="fbText" maxlength="2000" placeholder="e.g., I’d like a question on screen time"></textarea></div>
+    <label class="chk"><input type="checkbox" id="fbAttach"><span>Attach my result summary (estimated age and net years only, no answers or personal details)</span></label>
+    <div class="hp" aria-hidden="true"><label for="fbWeb">Website</label><input id="fbWeb" type="text" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit" id="fbBtn">Send feedback</button>
+    <p class="msg" id="fbMsg" aria-live="polite"></p>
+   </form>
+  </div>
+  <div class="fcard">
+   <h2>Want more tools like this?</h2>
+   <p class="lead">STHYR builds eccentric but insightful tools — calculators that turn research into a number you can act on. Leave your email and we’ll tell you when the next one is out. No spam; reply to any email to unsubscribe.</p>
+   <form id="subForm" novalidate>
+    <div><label for="subName">First name (optional)</label><input id="subName" type="text" maxlength="80" autocomplete="given-name"></div>
+    <div><label for="subEmail">Email</label><input id="subEmail" type="email" maxlength="200" autocomplete="email" required placeholder="you@example.com"></div>
+    <label class="chk"><input type="checkbox" id="subOk"><span>Yes, email me about new STHYR tools.</span></label>
+    <div class="hp" aria-hidden="true"><label for="subWeb">Website</label><input id="subWeb" type="text" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit" id="subBtn">Keep me posted</button>
+    <p class="msg" id="subMsg" aria-live="polite"></p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<style>
+.how{background:var(--night);color:var(--paperc)}
+.how .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:24px 40px}
+.how h2{font-size:34px;grid-column:1/-1}
+.how h3{font-size:19px;margin-bottom:6px;color:var(--gold)}
+.how p,.how li{color:#C6D2C7;font-size:15px;margin:0 0 8px}
+.how ul{padding-left:18px;margin:0}
+.how a{color:var(--paperc)}
+.foot{background:var(--night);color:#A9BCAE;border-top:1px solid #2c4636;font-size:13px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.foot a{color:var(--gold)}
+.foot img{height:28px;width:auto;display:block}
+</style>
+<section class="how band" id="how">
+ <div class="wrap">
+  <h2>How the numbers are built</h2>
+  <div><h3>From risk to years</h3><p>Each answer’s years come from published hazard ratios — how much more likely someone is to die in any year — converted with a standard rule: adult death rates double roughly every 8 years, so years ≈ ln(hazard ratio) ÷ 0.087. Smoking values are matched to directly observed losses.</p></div>
+  <div><h3>No double counting</h3><ul><li>Half the weight penalty is returned when diabetes or blood pressure already cost 2+ years, because much of the harm of weight runs through them.</li><li>300+ minutes a week of activity offsets half the risk of long sitting.</li><li>Stress, working hours, social ties and purpose overlap: the worst counts fully, others at half, capped at −4.7 / +2.5 years.</li></ul></div>
+  <div><h3>Credit for good habits</h3><p>Some answers add years: an excellent diet, vigorous exercise, high fitness, volunteering or community roles, a strong sense of purpose, coffee or green tea, and air purifiers. Gains are kept small where cause is unproven. “Protected” counts the years each answer saves compared with the worst answer to the same question.</p></div>
+  <div><h3>Weighed, not copied</h3><p>Values sit between mainstream estimates and the contrarian evidence: walking and purpose gains are discounted for healthy-user bias; the air-pollution figure sits between the AQLI (about 8 years for Delhi-NCR) and GBD-based estimates (about 2).</p></div>
+  <div><h3>Key sources</h3><ul>
+   <li><a href="https://doi.org/10.1136/bmj.38142.554479.AE">Doll et al., BMJ 2004</a> · <a href="https://doi.org/10.1136/bmj.j5855">Hackshaw et al., BMJ 2018</a> — smoking</li>
+   <li><a href="https://doi.org/10.1016/S0140-6736(18)30134-X">Wood et al., Lancet 2018</a> — alcohol</li>
+   <li><a href="https://doi.org/10.1016/S0140-6736(16)30175-1">Global BMI Mortality Collaboration, Lancet 2016</a> — weight</li>
+   <li><a href="https://doi.org/10.1016/S2542-5196(24)00248-1">Jaganathan et al., Lancet Planet Health 2024</a> — air, India</li>
+   <li><a href="https://doi.org/10.1161/CIRCULATIONAHA.117.032047">Li et al., Circulation 2018</a> — combined habits</li>
+   <li><a href="https://doi.org/10.1016/S2468-2667(17)30075-0">Elovainio et al., Lancet Public Health 2017</a> — social ties</li></ul></div>
+  <div><h3>Privacy</h3><p>Your answers stay in your browser and are never sent anywhere. Only what you type into the feedback or email forms reaches STHYR, and the PDF report is created on your own device.</p></div>
+ </div>
+</section>
+<footer class="foot band">
+ <div class="wrap">
+  <a href="https://sthyr.in"><img src="https://sthyr.in/brand/sthyr-lockup-compact-reversed.svg" alt="STHYR" width="112" height="28"></a>
+  <span>An educational estimate from population averages in mostly observational studies — not a forecast for any one person, and not medical advice.</span>
+  <a href="https://sthyr.in">sthyr.in</a>
+ </div>
+</footer>
+
+<script>
+{
+const S=[
+ {id:"hab",t:"Habits",ic:"i-hab",d:"Tobacco, alcohol and food"},
+ {id:"air",t:"Air you breathe",ic:"i-air",d:"Outdoor pollution and indoor filtering"},
+ {id:"body",t:"Body & numbers",ic:"i-body",d:"Weight, sugar, pressure, cholesterol"},
+ {id:"move",t:"Movement & rest",ic:"i-move",d:"Activity, sitting, strength and sleep"},
+ {id:"mind",t:"Mind & people",ic:"i-mind",d:"Stress, work hours, relationships, purpose"}];
+const Q=[
+ {id:"tob",s:"hab",n:"Tobacco",g:"A",q:"Do you smoke or chew tobacco?",w:"‘Light’, ‘ultra’ and ‘strong’ brands carry the same risk. Quitting helps far more than cutting down.",o:[["Never used tobacco",0],["Quit 15+ years ago, or before age 35",-.5],["Quit 5–15 years ago",-1.5],["Quit less than 5 years ago",-3],["Chew tobacco / gutka / khaini daily, no smoking",-2.5],["Smoke occasionally, under 1 a day",-4.5],["Smoke 1–5 cigarettes or bidis a day",-5.5],["Smoke 6–10 a day",-7.5],["Smoke 11–20 a day",-10],["Smoke more than 20 a day",-11.5]]},
+ {id:"alc",s:"hab",n:"Alcohol",g:"A/B",q:"How much do you drink? (1 peg = 30 ml spirits ≈ 10 g alcohol)",w:"No credit is given for ‘moderate’ drinking. Six or more pegs in one sitting counts as a binge.",o:[["None",0],["Up to 7 pegs a week, never more than 3 at a time",-.3],["8–14 pegs a week, no binges",-.5],["15–25 pegs a week",-1.5],["Binge: 6+ pegs in one sitting, at least weekly",-3],["More than 25 pegs a week",-4.5]]},
+ {id:"diet",s:"hab",n:"Diet",g:"B",q:"How would you describe your diet?",w:"Good means vegetables and fruit daily, pulses or whole grains; fried food, sweets and processed meat rarely.",o:[["Excellent: plant-forward, nuts or pulses daily, almost no ultra-processed food",1],["Good",0],["Average",-1.5],["Poor: fried snacks, sweets or refined carbs most days, few vegetables",-3]]},
+ {id:"cof",s:"hab",n:"Coffee / tea",g:"C",q:"Coffee or tea",w:"2–4 cups a day is linked to about 10–15% lower mortality in large cohorts; cause is not proven, so the credit is small.",o:[["2–4 cups of coffee or green tea a day",.5],["Occasionally or none",0],["More than 6 cups of strong coffee a day",0]]},
+ {id:"air",s:"air",n:"Air pollution",g:"B",q:"Yearly average PM2.5 where you live (µg/m³)",w:"Check your city’s annual average on aqi.in or IQAir. Delhi-NCR is typically 85–105.",o:[["Below 15: clean air",-.5],["15–40",-1.5],["40–60",-2.5],["60–80",-3.5],["80–100: e.g., Delhi-NCR, Gurgaon",-4.5],["Above 100",-5.5]]},
+ {id:"filt",s:"air",n:"Air purifiers",g:"B",m:1,q:"How much of your day is spent in purified air?",w:"The years shown are what you win back from the pollution answer above.",o:[["Little or none",1],["Purifier in the bedroom at night",.8],["Purifiers at home and office, windows mostly shut",.55]]},
+ {id:"bmi",s:"body",n:"Weight (BMI)",g:"A",q:"Your body-mass index",w:"Lowest risk is at BMI 20–25. Use the helper to work yours out.",o:[["Below 18.5",-3.5],["18.5–20",-1],["20–25",0],["25–27.5",-.8],["27.5–30",-2],["30–35",-4],["35–40",-7.5],["40 or above",-9]]},
+ {id:"waist",s:"body",n:"Waist",g:"B",q:"Waist size",w:"South Asians carry risk at lower weight, so belly fat counts separately.",o:[["Under 90 cm (men) / 80 cm (women)",0],["Above 90 cm (men) / 80 cm (women)",-1]]},
+ {id:"dm",s:"body",n:"Blood sugar",g:"A/B",q:"Blood sugar (HbA1c)",w:"Diabetes from age 50 costs about 6 years on average; good control wins much of it back.",o:[["No diabetes, below 5.7%",0],["Prediabetes, 5.7–6.4%",-.5],["Diabetes, below 7%",-2],["Diabetes, 7–8%",-3.5],["Diabetes above 8%, untreated or never checked",-6]]},
+ {id:"bp",s:"body",n:"Blood pressure",g:"A",q:"Blood pressure",w:"Untreated high blood pressure at 50 is linked to about 5 fewer years.",o:[["Below 130/80",0],["130–139 / 80–89, untreated",-1],["140/90+, treated and controlled",-1],["140/90+, untreated or uncontrolled",-4],["160/100+, untreated",-6]]},
+ {id:"ldl",s:"body",n:"LDL cholesterol",g:"B",q:"LDL cholesterol (mg/dL)",w:"Modest on its own unless very high or combined with other risks.",o:[["Below 130",0],["130–159, untreated",-.5],["160–189, untreated",-1.5],["190 or higher, untreated",-3],["High, but on a statin and in range",-.5],["Don’t know / never tested",-1]]},
+ {id:"act",s:"move",n:"Activity",g:"B",q:"Brisk walking or similar, minutes per week",w:"Observational gains are discounted for genetic and healthy-user bias.",o:[["300 or more, including some vigorous exercise (running, sport, cycling hard)",1],["300 or more",.5],["150–299",0],["75–149",-1],["Under 75",-2],["Almost none",-3]]},
+ {id:"sit",s:"move",n:"Sitting",g:"B/C",q:"Sitting per day (work, screens, commute)",w:"300+ minutes of weekly activity offsets about half of this.",o:[["Under 6 hours",0],["6–8 hours",-.3],["8–10 hours",-.8],["More than 10 hours",-1.5]]},
+ {id:"str",s:"move",n:"Strength",g:"B",q:"Muscle strength and fitness",w:"Grip strength and fitness are among the strongest predictors of survival.",o:[["Strength training 2+ times a week and high fitness (e.g., can run 5 km)",1],["Strength training 2+ times a week; 4 floors of stairs with ease",0],["Some strength training, or average fitness",-.5],["None; stairs or getting up from the floor are hard",-2]]},
+ {id:"slp",s:"move",n:"Sleep",g:"B/C",q:"Sleep",w:"Loud snoring with daytime sleepiness can mean untreated sleep apnoea.",o:[["7–8 hours, wake refreshed",0],["6–7 hours",-.5],["Under 6 hours most nights",-1.5],["Over 9 hours most nights",-1],["Loud snoring + daytime sleepiness, not checked",-2]]},
+ {id:"strs",s:"mind",n:"Stress",g:"B/C",q:"Chronic stress",w:"The clearest risk is job strain in people who already have heart disease or diabetes.",o:[["Low",0],["Moderate, manageable",-.5],["High most of the time",-1.8],["High, and I have heart disease, diabetes or a past stroke",-4]]},
+ {id:"hrs",s:"mind",n:"Work hours",g:"B",q:"Working hours per week",w:"WHO/ILO: 55+ hours raises stroke risk by about a third.",o:[["48 or fewer",0],["49–54",-.5],["55 or more",-1.3]]},
+ {id:"soc",s:"mind",n:"Social ties",g:"B/C",q:"Relationships and contact",w:"Being isolated matters more than feeling lonely. Volunteering and community roles are linked to lower mortality.",o:[["Close relationships, and active in community or volunteering",.5],["Close relationships, regular contact",0],["Moderate contact",-.5],["Feel lonely although people are around",-.9],["Isolated: live alone, rarely see friends or family",-2.7]]},
+ {id:"pur",s:"mind",n:"Purpose",g:"C",q:"Sense of purpose and optimism",w:"Real but modest; partly because good health makes purpose easier.",o:[["Strong purpose, generally optimistic",1.5],["Mixed / neutral",0],["Little purpose, or generally pessimistic",-1.5]]}];
+const SAMPLE={tob:0,alc:2,diet:2,cof:0,air:4,filt:1,bmi:3,waist:1,dm:1,bp:1,ldl:1,act:2,sit:2,str:2,slp:1,strs:1,hrs:1,soc:1,pur:1};
+const BLANK={tob:0,alc:0,diet:1,cof:1,air:0,filt:0,bmi:2,waist:0,dm:0,bp:0,ldl:0,act:2,sit:0,str:1,slp:0,strs:0,hrs:0,soc:1,pur:1};
+const KEY="yearsleft-v1";
+let st={a:Object.assign({},SAMPLE),age:45,ideal:85,sample:true};
+try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.a)st=Object.assign(st,sv)}catch(e){}
+let last=null;
+const $=id=>document.getElementById(id);
+const fy=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1).replace(/\.0$/,"")+(Math.abs(v)===1?" yr":" yrs");
+const cls=v=>v<0?"n":v>0?"p":"";
+
+$("nav").innerHTML=S.map(s=>`<a href="#s-${s.id}">${s.t}</a>`).join("")+`<a href="#talk">Feedback</a><a href="#how">How it works</a>`;
+$("qs").innerHTML=S.map(s=>`<section class="sec" id="s-${s.id}"><div class="sh"><div class="ic"><svg aria-hidden="true"><use href="#${s.ic}"/></svg></div><div><h2>${s.t}</h2><p>${s.d}</p></div></div>`+
+ Q.filter(q=>q.s===s.id).map(q=>`<div class="q" role="radiogroup" aria-labelledby="h-${q.id}"><h3 id="h-${q.id}">${q.q}<span class="grade">Evidence ${q.g}</span></h3><p class="why">${q.w}</p>`+
+ (q.id==="bmi"?`<div class="bmi"><label for="bh">Height cm</label><input id="bh" type="number" value="175" min="120" max="220"><label for="bw">Weight kg</label><input id="bw" type="number" value="78" min="30" max="250"><span>BMI <b id="bv">—</b></span></div>`:"")+
+ `<div class="opts">`+q.o.map((o,i)=>`<label class="opt"><input type="radio" name="${q.id}" value="${i}" id="${q.id}-${i}"><span class="t">${o[0]}</span><span class="y" id="y-${q.id}-${i}"></span></label>`).join("")+`</div></div>`).join("")+`</section>`).join("");
+
+function calc(){
+ const v={};Q.forEach(q=>{const o=q.o[st.a[q.id]]||q.o[0];v[q.id]=q.m?-v.air*(1-o[1]):o[1]});
+ const raw=Object.values(v).reduce((a,b)=>a+b,0);
+ const adj=[];
+ adj.push(["Weight overlap",Math.min(v.dm,v.bp)<=-2&&(v.bmi+v.waist)<0?-.5*(v.bmi+v.waist):0]);
+ adj.push(["Sitting offset",v.act>0&&v.sit<0?-.5*v.sit:0]);
+ const ps=["strs","hrs","soc","pur"],pr=ps.reduce((a,k)=>a+v[k],0),ng=ps.map(k=>Math.min(0,v[k])),ns=ng.reduce((a,b)=>a+b,0),nw=Math.min(...ng);
+ const pa=Math.max(-4.7,Math.min(2.5,nw+.5*(ns-nw)+ps.reduce((a,k)=>a+Math.max(0,v[k]),0)));
+ adj.push(["Mind overlap",pa-pr]);
+ const net=raw+adj.reduce((a,x)=>a+x[1],0);
+ const prot=Q.filter(q=>!q.m).map(q=>{const yy=v[q.id],wo=Math.min(...q.o.map(o=>o[1]));return[q,yy-wo,yy]});
+ return{v,adj,net,prot};}
+
+function drawRuler(age,est,ideal){
+ const box=$("ruler"),W=box.clientWidth,H=box.clientHeight,l=8,r=W-8,y=40,h=40,x=a=>l+(r-l)*Math.min(100,Math.max(0,a))/100,small=W<520;
+ let t="";for(let a=0;a<=100;a+=small?20:10)t+=`<line x1="${x(a)}" x2="${x(a)}" y1="${y+h}" y2="${y+h+8}" stroke="#A9BCAE"/><text x="${x(a)}" y="${y+h+24}" fill="#A9BCAE" text-anchor="${a===100?"end":a===0?"start":"middle"}">${a}</text>`;
+ for(let a=0;a<=100;a+=2)if(a%10)t+=`<line x1="${x(a)}" x2="${x(a)}" y1="${y+h}" y2="${y+h+4}" stroke="#3E5B4A"/>`;
+ const lo=Math.min(est,ideal),hi=Math.max(est,ideal),gain=est>ideal;
+ const lab=(xx,txt,col)=>`<text x="${Math.min(W-6,Math.max(6,xx))}" y="${y-12}" fill="${col}" text-anchor="${xx<60?"start":xx>W-60?"end":"middle"}" font-weight="600">${txt}</text>`;
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><rect x="${l}" y="${y}" width="${r-l}" height="${h}" fill="#153A26" stroke="#3E5B4A"/>
+ <rect x="${l}" y="${y}" width="${x(age)-l}" height="${h}" fill="#A9BCAE"/>
+ <rect x="${x(age)}" y="${y}" width="${Math.max(0,x(Math.min(est,ideal))-x(age))}" height="${h}" fill="#3E8F5E"/>
+ <rect x="${x(lo)}" y="${y}" width="${Math.max(0,x(hi)-x(lo))}" height="${h}" fill="${gain?"#BC8D48":"url(#hatch)"}"/>
+ <rect x="${l}" y="${y}" width="${r-l}" height="${h/3}" fill="#fff" opacity=".08"/>${t}
+ <line x1="${x(age)}" x2="${x(age)}" y1="${y-6}" y2="${y+h}" stroke="#F5F3EE" stroke-width="2"/>
+ <line x1="${x(est)}" x2="${x(est)}" y1="${y-6}" y2="${y+h+2}" stroke="#BC8D48" stroke-width="3"/>
+ ${lab(x(age),"Now "+age,"#F5F3EE")}${Math.abs(x(est)-x(age))>70?lab(x(est),"Estimate "+est.toFixed(0),"#e3bd7e"):""}
+ ${Math.abs(x(ideal)-x(est))>60?`<text x="${Math.min(W-10,x(ideal)-4)}" y="${y+h/2+5}" fill="#fff" text-anchor="end" font-weight="600">Ideal ${ideal}</text>`:""}</svg>`;}
+
+function drawGlass(age,est,ideal){
+ const left=Math.max(0,est-age),tot=Math.max(1,ideal-age),f=Math.min(1,left/tot),lost=Math.max(0,1-f);
+ $("hg").innerHTML=`<rect x="6" y="2" width="80" height="8" fill="#BC8D48"/><rect x="6" y="130" width="80" height="8" fill="#BC8D48"/>
+ <path d="M14 10h64c0 26-24 40-26 60 2 20 26 34 26 60H14c0-26 24-40 26-60-2-20-26-34-26-60z" fill="#153A26" stroke="#A9BCAE" stroke-width="2"/>
+ <clipPath id="cp"><path d="M14 10h64c0 26-24 40-26 60 2 20 26 34 26 60H14c0-26 24-40 26-60-2-20-26-34-26-60z"/></clipPath>
+ <g clip-path="url(#cp)"><rect x="0" y="${10+(1-f)*58}" width="92" height="${f*58+2}" fill="url(#sand)"/><path d="M14 130 L46 ${Math.min(126,100+(1-f)*24)} L78 130z" fill="url(#sand)"/>${lost>0.01?`<rect x="0" y="${130-lost*22}" width="92" height="${lost*22}" fill="#C4553F" opacity=".9"/>`:""}</g>
+ ${f>0.02?`<line x1="46" y1="68" x2="46" y2="122" stroke="#e3bd7e" stroke-width="2" stroke-dasharray="3 5"/>`:""}
+ <path d="M20 14c2 18 14 30 20 46" stroke="url(#glass)" stroke-width="5" fill="none" stroke-linecap="round"/>`;}
+
+function render(){
+ Q.forEach(q=>{const i=st.a[q.id]??0;const el=$(`${q.id}-${i}`);if(el)el.checked=true});
+ const {v,adj,net,prot}=calc();
+ Q.forEach(q=>q.o.forEach((o,i)=>{const yy=q.m?-v.air*(1-o[1]):o[1];const e=$(`y-${q.id}-${i}`);e.textContent=q.m&&o[1]===1?"no change":fy(yy);e.className="y "+cls(yy)}));
+ const age=st.age,ideal=st.ideal,est=Math.max(age+1,ideal+net),lo=Math.max(age+1,ideal+(net<0?1.4:.6)*net),hi=Math.max(age+1,ideal+(net<0?.6:1.4)*net);
+ $("age").textContent=est.toFixed(1);$("net").textContent=fy(net)+" vs ideal habits";$("net").style.background=net<0?"#C4553F":"#3E8F5E";
+ $("fNet").textContent=fy(net);$("fNet").style.color=net<0?"var(--lossT)":"var(--gainT)";$("fRange").textContent=lo.toFixed(0)+"–"+hi.toFixed(0);$("fGain").textContent=fy(Math.max(0,-net)).replace("+","");
+ const pt=prot.reduce((a,p)=>a+p[1],0);$("fProt").textContent=fy(pt).replace("+","");
+ const gd=prot.filter(p=>p[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ $("good").innerHTML=gd.length?gd.map(([q,p,yy])=>`<li><b>${fy(p).replace("+","")} protected</b> · ${q.n}: ${q.o[st.a[q.id]][0]}${yy>0?` <b>(${fy(yy)} bonus)</b>`:""}</li>`).join(""):"<li>Pick your answers to see your strengths.</li>";
+ const lv=Q.map(q=>[q,v[q.id]]).filter(r=>r[1]<0).sort((a,b)=>a[1]-b[1]).slice(0,3);
+ $("lev").innerHTML=lv.length?lv.map(([q,y])=>`<li><b>${fy(y)}</b> · ${q.n}: ${q.o[st.a[q.id]][0]}</li>`).join(""):"<li>Nothing left to fix.</li>";
+ const tl=lv.length?lv[0][1]:0;
+ $("cheer").textContent=net>=0?"Your habits match or beat the ideal baseline. Keep it up.":net>-5?"Close to ideal: a few small changes could close the gap.":net>-12?`Plenty to win back. Your top lever alone is worth ${fy(-tl).replace("+","")}.`:`Big gains are within reach: your top lever alone is worth ${fy(-tl).replace("+","")}.`;
+ $("mTxt").textContent=`Estimate ${est.toFixed(1)} · ${fy(net)}`;
+ const rows=Q.map(q=>[q.n,v[q.id]]).concat(adj);const mx=Math.max(1,...rows.map(r=>Math.abs(r[1])));
+ $("bars").innerHTML=rows.map(([n,y])=>{const w=Math.abs(y)/mx*50;const z=Math.abs(y)<.001;return`<div class="br"><span>${n}</span><span class="tr">${z?`<span class="zd" title="No impact"></span>`:`<span class="bx" style="left:${y<0?50-w:50}%;width:${w}%;background:${y<0?"var(--loss)":"var(--gain)"}"></span>`}</span><span class="v" style="color:${z?"var(--soft)":y<0?"var(--lossT)":"var(--gainT)"}">${z?"0":fy(y).replace(/ yrs?/,"")}</span></div>`}).join("");
+ $("samplenote").style.display=st.sample?"":"none";
+ drawRuler(age,est,ideal);drawGlass(age,est,ideal);
+ try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+ last={v,adj,net,prot,est,lo,hi,pt,lv,gd,age,ideal};
+ return last;}
+
+document.addEventListener("change",e=>{const t=e.target;if(t.type==="radio"&&t.closest(".opts")){st.a[t.name]=+t.value;st.sample=false;render()}});
+$("inAge").value=st.age;$("inIdeal").value=st.ideal;$("idealV").textContent=st.ideal;
+$("inAge").addEventListener("input",e=>{const n=+e.target.value;if(n>=18&&n<=99){st.age=n;render()}});
+$("inIdeal").addEventListener("input",e=>{st.ideal=+e.target.value;$("idealV").textContent=st.ideal;render()});
+function bmi(){const h=+$("bh").value/100,w=+$("bw").value;if(h>1&&w>20){const b=w/h/h;$("bv").textContent=b.toFixed(1);const cuts=[18.5,20,25,27.5,30,35,40];let i=0;while(i<cuts.length&&b>=cuts[i])i++;st.a.bmi=i;st.sample=false;render()}}
+{const h=+$("bh").value/100,w=+$("bw").value;$("bv").textContent=(w/h/h).toFixed(1)}
+$("bh").addEventListener("input",bmi);$("bw").addEventListener("input",bmi);
+$("bBlank").addEventListener("click",()=>{st.a=Object.assign({},BLANK);st.sample=false;render();$("toast").textContent="Reset to neutral answers. Now pick yours."});
+$("bSample").addEventListener("click",()=>{st.a=Object.assign({},SAMPLE);st.sample=true;render();$("toast").textContent="Sample answers loaded."});
+const summary=()=>{const r=render();return`My Years Left estimate: ${r.est.toFixed(1)} years (${fy(r.net)} vs ideal habits). My choices protect ${fy(r.pt).replace("+","")}. Biggest levers: ${r.lv.map(([q,y])=>q.n+" "+fy(y)).join(", ")||"none"}. Try it: yearsleft.sthyr.in`};
+$("bCopy").addEventListener("click",async()=>{const txt=summary();try{await navigator.clipboard.writeText(txt);$("toast").textContent="Summary copied."}catch(e){$("toast").textContent=txt}});
+
+/* ---------- PDF report ---------- */
+const asc=s=>String(s).replace(/[−–—]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/≈/g,"~").replace(/·/g,"|").replace(/[^\x20-\x7E\xA0-\xFF]/g,"");
+const fyp=v=>asc(fy(v));
+let jsLoading=null;
+function loadPdfLib(){if(window.jspdf)return Promise.resolve();if(jsLoading)return jsLoading;jsLoading=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=ok;s.onerror=()=>{jsLoading=null;no()};document.head.appendChild(s)});return jsLoading}
+async function makePdf(){
+ const b=$("bPdf");b.disabled=true;b.textContent="Preparing…";
+ try{await loadPdfLib()}catch(e){$("toast").textContent="Couldn’t load the PDF tool. Check your connection and try again.";b.disabled=false;b.textContent="Download PDF report";return}
+ const r=render(),{jsPDF}=window.jspdf,d=new jsPDF({unit:"mm",format:"a4"}),W=210,M=16;
+ const night=[14,31,22],pine=[21,58,38],gold=[188,141,72],paper=[245,243,238],sage=[169,188,174],loss=[196,85,63],gain=[62,143,94],ink=[14,31,22],soft=[86,108,94];
+ const fill=c=>d.setFillColor(...c),col=c=>d.setTextColor(...c),draw=c=>d.setDrawColor(...c);
+ const today=new Date(),ds=today.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][today.getMonth()]+" "+today.getFullYear();
+ fill(night);d.rect(0,0,W,52,"F");
+ col(paper);d.setFont("helvetica","bold");d.setFontSize(18);d.text("STHYR",M,16);
+ d.setFont("helvetica","normal");d.setFontSize(9);col(sage);d.text("YEARS LEFT  |  LIFESPAN HABIT REPORT",M+26,16);d.text(ds,W-M,16,{align:"right"});
+ fill(gold);d.rect(M,21,18,.5,"F");
+ col(paper);d.setFontSize(10);d.text("Estimated age at death",M,31);
+ d.setFont("helvetica","bold");d.setFontSize(34);d.text(r.est.toFixed(1),M,45);
+ d.setFontSize(12);col(r.net<0?[240,138,116]:[127,209,160]);d.text(fyp(r.net)+" vs ideal habits",M+40,44);
+ d.setFont("helvetica","normal");d.setFontSize(9);col(sage);d.text(`Age now ${r.age}  |  Ideal-habits age ${r.ideal}  |  Plausible range ${r.lo.toFixed(0)}-${r.hi.toFixed(0)}`,W-M,44,{align:"right"});
+ // ruler
+ let y=62;const L=M,R=W-M,X=a=>L+(R-L)*Math.min(100,Math.max(0,a))/100,lo=Math.min(r.est,r.ideal),hi=Math.max(r.est,r.ideal);
+ fill([230,236,231]);d.rect(L,y,R-L,8,"F");fill(sage);d.rect(L,y,X(r.age)-L,8,"F");fill(gain);d.rect(X(r.age),y,Math.max(0,X(lo)-X(r.age)),8,"F");fill(r.est>r.ideal?gold:loss);d.rect(X(lo),y,Math.max(0,X(hi)-X(lo)),8,"F");
+ col(soft);d.setFontSize(7);for(let a=0;a<=100;a+=10){draw(soft);d.line(X(a),y+8,X(a),y+10);d.text(String(a),X(a),y+13,{align:"center"})}
+ d.setFontSize(8);col(ink);d.text("Lived",L,y-1.5);col(gain);d.text("Years ahead",X(r.age)+1,y-1.5);col(r.net<0?loss:gold);if(X(hi)-X(lo)>8)d.text(r.net<0?"Lost to habits":"Gained",X(lo)+1,y-1.5);
+ // key figures
+ y=84;const boxes=[["Net impact",fyp(r.net)],["Could be won back",fyp(Math.max(0,-r.net)).replace("+","")],["Protected by your choices",fyp(r.pt).replace("+","")]],bw=(R-L-8)/3;
+ boxes.forEach(([k,v2],i)=>{const bx=L+i*(bw+4);fill([248,246,241]);draw([220,216,204]);d.rect(bx,y,bw,18,"FD");col(ink);d.setFont("helvetica","bold");d.setFontSize(14);d.text(v2,bx+4,y+9);d.setFont("helvetica","normal");d.setFontSize(8);col(soft);d.text(k,bx+4,y+14.5)});
+ // table
+ y=112;col(ink);d.setFont("helvetica","bold");d.setFontSize(12);d.text("Every factor, in years",L,y);y+=4;
+ fill(pine);d.rect(L,y,R-L,7,"F");col(paper);d.setFontSize(8);d.text("Factor",L+2,y+4.8);d.text("Your answer",L+34,y+4.8);d.text("Years",R-2,y+4.8,{align:"right"});y+=7;
+ const rows=Q.map(q=>[q.n,q.o[st.a[q.id]][0],r.v[q.id]]).concat(r.adj.map(a=>[a[0],"Automatic overlap adjustment",a[1]]));
+ const mx=Math.max(1,...rows.map(x=>Math.abs(x[2]))),bx0=R-48,bwid=30,mid=bx0+bwid/2;
+ d.setFont("helvetica","normal");
+ rows.forEach((rw,i)=>{if(i%2===0){fill([248,246,241]);d.rect(L,y,R-L,5.2,"F")}col(ink);d.setFontSize(8);d.text(asc(rw[0]),L+2,y+3.7);col(soft);d.text(d.splitTextToSize(asc(rw[1]),bx0-L-38)[0],L+34,y+3.7);
+  draw([200,200,190]);d.line(mid,y+.6,mid,y+4.6);const w=Math.abs(rw[2])/mx*bwid/2;if(w>0.01){fill(rw[2]<0?loss:gain);d.rect(rw[2]<0?mid-w:mid,y+1.2,w,2.8,"F")}
+  col(rw[2]<0?loss:rw[2]>0?gain:soft);d.setFont("helvetica","bold");d.text(Math.abs(rw[2])<.001?"0":fyp(rw[2]).replace(/ yrs?/,""),R-2,y+3.7,{align:"right"});d.setFont("helvetica","normal");y+=5.2});
+ // strengths & levers
+ y+=6;const half=(R-L-6)/2;
+ const list=(x0,title,items,c)=>{let yy=y;col(c);d.setFont("helvetica","bold");d.setFontSize(11);d.text(title,x0,yy);yy+=5;d.setFont("helvetica","normal");d.setFontSize(8.5);col(ink);
+  (items.length?items:["None"]).forEach(t=>{const ln=d.splitTextToSize(asc(t),half-4);fill(c);d.rect(x0,yy-2.6,1.2,ln.length*4,"F");d.text(ln,x0+3,yy);yy+=ln.length*4+2});return yy};
+ const y1=list(L,"What you're doing right",r.gd.map(([q,p])=>`${fy(p).replace("+","")} protected - ${q.n}: ${q.o[st.a[q.id]][0]}`),gain);
+ const y2=list(L+half+6,"Your three biggest levers",r.lv.map(([q,yy])=>`${fy(yy)} - ${q.n}: ${q.o[st.a[q.id]][0]}`),loss);
+ y=Math.max(y1,y2)+4;
+ if(y>272){d.addPage();y=20}
+ col(soft);d.setFontSize(7.5);
+ const note="How it works: each answer's years come from published hazard ratios (years ~ ln(HR) / 0.087), weighed between mainstream and contrarian evidence, with automatic adjustments so overlapping factors are not counted twice. This is an educational estimate from population averages in mostly observational studies. It is not a forecast for any one person and not medical advice; discuss health decisions with a doctor.";
+ d.text(d.splitTextToSize(note,R-L),L,y);
+ fill(night);d.rect(0,285,W,12,"F");col(paper);d.setFontSize(8);d.text("Made with Years Left by STHYR  |  yearsleft.sthyr.in",M,292);col(gold);d.textWithLink("Explore STHYR: sthyr.in",W-M,292,{align:"right",url:"https://sthyr.in"});
+ d.save(`Years-Left-report-${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}.pdf`);
+ $("toast").textContent="Your PDF report has been downloaded.";b.disabled=false;b.textContent="Download PDF report";}
+$("bPdf").addEventListener("click",makePdf);
+
+/* ---------- Feedback & sign-up ---------- */
+let rating=0;
+$("stars").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" aria-pressed="false" aria-label="${n} star${n>1?"s":""}" data-n="${n}">★</button>`).join("");
+$("stars").addEventListener("click",e=>{const bt=e.target.closest("button");if(!bt)return;rating=+bt.dataset.n;[...$("stars").children].forEach(x=>x.setAttribute("aria-pressed",+x.dataset.n<=rating?"true":"false"))});
+async function send(payload,btn,msg,okText){
+ btn.disabled=true;msg.className="msg";msg.textContent="Sending…";
+ try{const res=await fetch("submit.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const j=await res.json().catch(()=>({}));
+  if(res.ok&&j.ok){msg.className="msg ok";msg.textContent=okText;return true}
+  msg.className="msg err";msg.textContent=j.error||"Something went wrong. Please try again in a minute.";}
+ catch(e){msg.className="msg err";msg.textContent="Couldn’t reach the server. Please try again later."}
+ finally{btn.disabled=false}
+ return false;}
+$("fbForm").addEventListener("submit",async e=>{e.preventDefault();const txt=$("fbText").value.trim(),msg=$("fbMsg");
+ if(!rating&&!txt){msg.className="msg err";msg.textContent="Add a rating or a few words first.";return}
+ const r=last||render();const ok=await send({type:"feedback",rating,comment:txt,result:$("fbAttach").checked?`Estimate ${r.est.toFixed(1)}; net ${r.net.toFixed(1)} yrs; age ${r.age}`:"",website:$("fbWeb").value},$("fbBtn"),msg,"Thank you — your feedback has been sent.");
+ if(ok){$("fbText").value="";rating=0;[...$("stars").children].forEach(x=>x.setAttribute("aria-pressed","false"))}});
+$("subForm").addEventListener("submit",async e=>{e.preventDefault();const em=$("subEmail").value.trim(),msg=$("subMsg");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){msg.className="msg err";msg.textContent="Please enter a valid email address.";$("subEmail").focus();return}
+ if(!$("subOk").checked){msg.className="msg err";msg.textContent="Please tick the box so we know you’re happy to hear from us.";return}
+ const ok=await send({type:"subscribe",email:em,name:$("subName").value.trim(),consent:true,website:$("subWeb").value},$("subBtn"),msg,"You’re on the list. We’ll be in touch when the next tool is ready.");
+ if(ok){$("subEmail").value="";$("subName").value="";$("subOk").checked=false}});
+
+const ro=new ResizeObserver(()=>render());ro.observe($("ruler"));
+render();
+}
+</script>
+</body>
+</html>
