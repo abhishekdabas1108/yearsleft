@@ -3,105 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Years Left · STHYR</title>
-<meta name="claude:search" content="An interactive life-expectancy calculator by STHYR: answer 22 questions on tobacco, alcohol, diet, coffee, air pollution, green space, check-ups, pets, weight, blood sugar, blood pressure, cholesterol, activity, sleep, stress, social ties and purpose, and see the years each answer adds or removes. A live life ruler, hourglass and factor chart update as you choose; you can download a PDF report, send feedback and sign up for more tools. Also known as a longevity quiz or lifestyle risk calculator.">
-<meta name="description" content="How many years are your habits worth? A free, evidence-weighted lifespan calculator by STHYR.">
+<title>Years Left · How many years are your habits worth?</title>
+<meta name="claude:search" content="A bright, playful life-expectancy calculator: answer 22 questions on tobacco, alcohol, diet, coffee, air pollution, green space, check-ups, weight, blood sugar, blood pressure, cholesterol, activity, sleep, stress, social ties, purpose and pets, and see the years each answer adds or removes. An animated sunrise header, life gauge, hourglass and factor bars update live; an Add-years planner, PDF report, feedback and email sign-up are included. Also known as a longevity quiz or lifestyle risk calculator.">
+<meta name="description" content="How many years are your habits worth? A free, evidence-weighted lifespan calculator. 22 questions, live results, a plan to add years and a PDF report.">
 <meta property="og:title" content="Years Left · How many years are your habits worth?">
-<meta property="og:description" content="22 questions. Every answer shows the years it adds or takes away. A free tool by STHYR.">
+<meta property="og:description" content="22 questions. Every answer shows the years it adds or takes away. Free, by STHYR.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE STHYR's calm, precise, premium energy-brand voice applied to a personal health tool
-   IDEA an instrument panel / meter: the life ruler reads your years like a storage gauge reads charge
-   PICTURE live ruler + hourglass in the night-green header; diverging factor bars in a sticky panel
-   COLOUR STHYR night #0E1F16, pine #153A26, paper #F5F3EE, sage #A9BCAE, gold #BC8D48; terracotta #C4553F for loss
-   TYPE Archivo 600 headings, Archivo 400/500 body, tracked gold eyebrow as on sthyr.in
-   LAYOUT laptop: brand bar, header band with title + result + ruler; questions left, sticky result right; feedback band; method band; footer. Phone: stacked, slim sticky result bar */
-:root{color-scheme:light dark;--night:#0E1F16;--pine:#153A26;--sage:#A9BCAE;--gold:#BC8D48;--goldd:#8A6B38;--paperc:#F5F3EE;--bg:light-dark(#F5F3EE,#0B1811);--ink:light-dark(#0E1F16,#F5F3EE);--soft:light-dark(#566c5e,#a9bcae);--card:light-dark(#ffffff,#12281c);--line:light-dark(#dcd8cc,#2c4636);--loss:#C4553F;--lossT:light-dark(#a8402c,#f08a74);--gain:#3E8F5E;--gainT:light-dark(#2d7049,#7fd1a0)}
+/* VOICE everyday and upbeat: a friendly coach, not a doctor's form; warm, playful, still precise
+   IDEA a sunrise: your life as a day, the gauge as the path of the sun, every good habit pushing sunset later
+   PICTURE animated sunrise sky with the live estimate on a card, hourglass, and a bright life gauge beneath
+   COLOUR warm white ground; plum ink #2A1E4A; coral #FF6B57 (loss), mint #19B37D (gain), sun #FFB627, sky #3FA7F5, grape #6C4BF4 (actions)
+   TYPE Fredoka 600 rounded display + Nunito text
+   LAYOUT laptop: slim plum top bar, sunrise header (title left, result card right, gauge across); questions left, sticky result right; colourful feedback band; plum method band. Phone: stacked, slim sticky result bar */
+:root{color-scheme:light dark;--plum:#2A1E4A;--coral:#FF6B57;--sun:#FFB627;--mint:#19B37D;--sky:#3FA7F5;--grape:#6C4BF4;--pink:#FF8FB1;--bg:light-dark(#FFFBF5,#16112A);--ink:light-dark(#2A1E4A,#F7F2FF);--soft:light-dark(#6E6487,#B9AFD6);--card:light-dark(#FFFFFF,#221A3D);--line:light-dark(#EFE6DA,#3A2F5E);--lossT:light-dark(#D93A40,#FF8A8F);--gainT:light-dark(#0F8F62,#5FE0AE)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,Arial,"Helvetica Neue",sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:Archivo,Arial,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Fredoka,Nunito,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:3px solid var(--grape);outline-offset:2px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-
+<canvas id="fx" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
-  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#C4553F"/><rect width="3" height="8" fill="#d9806c"/></pattern>
-  <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3bd7e"/><stop offset="1" stop-color="#BC8D48"/></linearGradient>
-  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+  <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD166"/><stop offset="1" stop-color="#FF9F1C"/></linearGradient>
  </defs>
- <symbol id="i-hab" viewBox="0 0 48 48"><rect x="6" y="26" width="30" height="7" rx="2" fill="#F5F3EE"/><rect x="30" y="26" width="6" height="7" fill="#C4553F"/><path d="M38 22c3-3 0-6 3-9M42 24c3-3 0-6 3-9" stroke="#A9BCAE" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M8 40h28l-3 5H11z" fill="#BC8D48"/></symbol>
- <symbol id="i-air" viewBox="0 0 48 48"><rect x="4" y="22" width="10" height="20" fill="#A9BCAE"/><rect x="16" y="14" width="9" height="28" fill="#F5F3EE"/><rect x="27" y="26" width="14" height="16" fill="#A9BCAE"/><circle cx="14" cy="10" r="6" fill="#BC8D48"/><path d="M2 18c8-4 14 4 22 0s14 4 22 0" stroke="#C4553F" stroke-width="3" fill="none"/><path d="M2 26c8-4 14 4 22 0s14 4 22 0" stroke="#d9806c" stroke-width="2" fill="none" opacity=".8"/></symbol>
- <symbol id="i-body" viewBox="0 0 48 48"><circle cx="24" cy="13" r="9" fill="#F5F3EE"/><path d="M10 44c0-12 6-19 14-19s14 7 14 19z" fill="#A9BCAE"/><path d="M14 36h20" stroke="#C4553F" stroke-width="3" stroke-dasharray="3 3"/><path d="M36 6c4 3 6 8 4 12-2-2-5-3-6-6" fill="#BC8D48"/></symbol>
- <symbol id="i-move" viewBox="0 0 48 48"><circle cx="30" cy="8" r="5" fill="#F5F3EE"/><path d="M28 15l-8 10 8 6-4 12M22 24l-9 2M28 19l9 6" stroke="#A9BCAE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M36 34c0-6 6-8 9-4-1 6-6 8-9 4z" fill="#BC8D48"/></symbol>
- <symbol id="i-mind" viewBox="0 0 48 48"><circle cx="15" cy="14" r="6" fill="#F5F3EE"/><circle cx="33" cy="14" r="6" fill="#A9BCAE"/><path d="M4 40c0-9 5-15 11-15s11 6 11 15z" fill="#F5F3EE"/><path d="M22 40c0-9 5-15 11-15s11 6 11 15z" fill="#A9BCAE"/><path d="M24 30c-3-3-7-1-5 3l5 5 5-5c2-4-2-6-5-3z" fill="#BC8D48"/></symbol>
+ <symbol id="i-hab" viewBox="0 0 48 48"><path d="M24 40c-9-4-15-11-15-20 6 0 11 3 15 9 4-6 9-9 15-9 0 9-6 16-15 20z" fill="#fff"/><path d="M24 40V22" stroke="#2A1E4A" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="10" r="5" fill="#FFE08A"/></symbol>
+ <symbol id="i-air" viewBox="0 0 48 48"><circle cx="34" cy="14" r="7" fill="#FFE08A"/><path d="M8 30h22a6 6 0 1 0-6-6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 38h28a5 5 0 1 1-5 5" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="i-body" viewBox="0 0 48 48"><path d="M24 42S6 31 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z" fill="#fff"/><path d="M10 24h8l3-6 5 12 3-6h9" stroke="#2A1E4A" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+ <symbol id="i-move" viewBox="0 0 48 48"><circle cx="30" cy="8" r="5" fill="#fff"/><path d="M28 15l-8 10 8 6-4 12M22 24l-9 2M28 19l9 6" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 40c4-2 8-2 12 0" stroke="#FFE08A" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+ <symbol id="i-mind" viewBox="0 0 48 48"><circle cx="15" cy="14" r="6" fill="#fff"/><circle cx="33" cy="14" r="6" fill="#FFE08A"/><path d="M4 40c0-9 5-15 11-15s11 6 11 15z" fill="#fff"/><path d="M22 40c0-9 5-15 11-15s11 6 11 15z" fill="#FFE08A"/><path d="M24 31c-3-3-7-1-5 3l5 5 5-5c2-4-2-6-5-3z" fill="#2A1E4A"/></symbol>
 </svg>
 
 <style>
-.brand{background:var(--night);color:var(--paperc);border-bottom:1px solid #2c4636;padding:12px max(5vw,16px)}
+.brand{background:var(--plum);color:#fff;padding:10px max(5vw,16px)}
 .brand .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand a.logo{display:flex;align-items:center;gap:12px;color:var(--paperc);text-decoration:none;min-height:44px}
-.brand a.logo img{height:34px;width:auto;display:block}
-.brand a.logo span{font-size:13px;color:var(--sage);border-left:1px solid #3E5B4A;padding-left:12px}
-.brand a.cta{color:var(--night);background:var(--gold);text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;letter-spacing:.04em}
-.brand a.cta:hover{background:#cf9f58}
-@media(max-width:480px){.brand a.logo span{display:none}.brand a.cta{padding:8px 12px;font-size:13px}}
+.brand a.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;min-height:44px}
+.brand a.logo img{height:30px;width:auto;display:block}
+.brand a.logo span{font-size:14px;color:#D9CCFF;border-left:1px solid #4B3D7A;padding-left:12px}
+.brand a.cta{color:var(--plum);background:var(--sun);text-decoration:none;font-weight:800;font-size:14px;padding:10px 18px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center;transition:transform .2s,box-shadow .2s}
+.brand a.cta:hover{transform:translateY(-2px);box-shadow:0 6px 0 #C98400}
+@media(max-width:480px){.brand a.logo span{display:none}.brand a.cta{padding:8px 14px;font-size:13px}}
 </style>
 <nav class="brand" aria-label="STHYR">
  <div class="wrap">
-  <a class="logo" href="https://sthyr.in" title="Go to the STHYR homepage"><img src="https://sthyr.in/brand/sthyr-lockup-compact-reversed.svg" alt="STHYR" width="136" height="34"><span>Years Left · a free tool</span></a>
+  <a class="logo" href="https://sthyr.in" title="Go to the STHYR homepage"><img src="https://sthyr.in/brand/sthyr-lockup-compact-reversed.svg" alt="STHYR" width="120" height="30"><span>Years Left · a free tool</span></a>
   <a class="cta" href="https://sthyr.in">Explore STHYR →</a>
  </div>
 </nav>
 
 <style>
-.top{background:var(--night);color:var(--paperc);position:relative;overflow:hidden}
-.top::after{content:"";position:absolute;inset:auto -10% -60% 40%;height:120%;background:radial-gradient(closest-side,rgba(188,141,72,.16),transparent);pointer-events:none}
+.top{--s1:light-dark(#FFE7C7,#3B2466);--s2:light-dark(#FFD1B3,#6A2F6B);--s3:light-dark(#FFC2C7,#9C3F5E);position:relative;overflow:hidden;color:light-dark(#2A1E4A,#FFF5EC);background:linear-gradient(180deg,var(--s1) 0%,var(--s2) 45%,var(--s3) 100%)}
+.sky{position:absolute;inset:0;pointer-events:none}
+.sunglow{position:absolute;right:8%;top:6%;width:min(420px,60vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#FFF3B0 0%,#FFD166 38%,rgba(255,159,28,.35) 62%,transparent 100%);animation:glow 6s ease-in-out infinite}
+.rays{position:absolute;right:calc(8% + min(210px,30vw) - 300px);top:calc(6% + min(210px,30vw) - 300px);width:600px;height:600px;background:repeating-conic-gradient(rgba(255,255,255,.18) 0 6deg,transparent 6deg 18deg);border-radius:50%;mask:radial-gradient(closest-side,#000 30%,transparent 100%);animation:spin 60s linear infinite}
+.cloud{position:absolute;height:34px;border-radius:40px;background:rgba(255,255,255,.75);filter:drop-shadow(0 4px 0 rgba(42,30,74,.06))}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:46px;height:46px;left:18px;top:-24px}.cloud::after{width:34px;height:34px;left:54px;top:-16px}
+.c1{width:130px;top:14%;left:-160px;animation:drift 38s linear infinite}
+.c2{width:96px;top:38%;left:-160px;animation:drift 52s linear infinite;animation-delay:-20s;opacity:.8}
+.c3{width:150px;top:90%;left:-180px;animation:drift 64s linear infinite;animation-delay:-41s;opacity:.65}
+.bub{position:absolute;bottom:-20px;width:12px;height:12px;border-radius:50%;opacity:.7;animation:rise 9s linear infinite}
+@keyframes glow{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{to{transform:translateX(calc(100vw + 360px))}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}10%{opacity:.75}100%{transform:translateY(-560px) scale(1.1);opacity:0}}
 .top .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;position:relative;z-index:1}
-.hd{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
-.eye{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#C6D2C7;margin:0 0 14px}
-.rule{width:60px;height:1px;background:var(--gold);margin:0 0 18px}
-.hd h1{font-size:clamp(34px,4.8vw,54px);max-width:15ch;text-wrap:balance}
-.hd p{margin:12px 0 0;color:#C6D2C7;max-width:52ch}
-.hd p em{color:var(--gold);font-style:normal}
-.tot{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.glass{width:92px;height:140px;flex:none}
-.big{font-size:clamp(56px,8vw,96px);white-space:nowrap}
-.tot small{display:block;color:#C6D2C7;font-size:15px}
-.netpill{display:inline-block;margin-top:6px;padding:4px 12px;font-weight:600;font-size:15px;white-space:nowrap;color:#fff}
-.cheer{margin:10px 0 0;color:#e3bd7e;font-weight:500;font-size:15px;max-width:22em}
-.ruler{position:relative;height:124px}
-.ruler svg{position:absolute;inset:0;width:100%;height:100%}
-.ruler text{font:500 13px Archivo,Arial,sans-serif}
-.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:#C6D2C7}
-.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px}
-.sample{font-size:13px;color:#A9BCAE;margin:0}
+.hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 40px;align-items:center}
+@media(max-width:860px){.hd{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.7);color:#2A1E4A;border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px}
+.hd h1{font-size:clamp(36px,5vw,58px);max-width:14ch;text-wrap:balance;animation:up .7s ease-out both}
+.hd h1 span{color:light-dark(#E5484D,#FFD166)}
+.hd p.lead{margin:14px 0 0;max-width:46ch;font-size:17px;font-weight:600;animation:up .7s .12s ease-out both}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.rcard{background:light-dark(rgba(255,255,255,.85),rgba(34,26,61,.82));backdrop-filter:blur(6px);border-radius:28px;padding:20px 24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 0 rgba(42,30,74,.12);animation:up .7s .22s ease-out both;color:var(--ink)}
+.glass{width:84px;height:130px;flex:none;transform-origin:50% 50%}
+.glass.wig{animation:wig .6s ease}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}60%{transform:rotate(7deg)}}
+.stream{animation:fall .6s linear infinite}
+@keyframes fall{to{stroke-dashoffset:-8}}
+.rcard small{display:block;color:var(--soft);font-size:15px;font-weight:700}
+.big{font-size:clamp(60px,8vw,96px);white-space:nowrap;color:var(--ink);display:inline-block}
+.big.bump{animation:bump .5s ease}
+@keyframes bump{40%{transform:scale(1.08)}}
+.netpill{display:inline-block;margin-top:4px;padding:5px 14px;border-radius:99px;font-weight:800;font-size:15px;white-space:nowrap;color:#fff;background:var(--coral)}
+.netpill.pos{background:var(--mint)}
+.cheer{margin:10px 0 0;color:var(--ink);font-weight:700;font-size:15px;max-width:24em}
+.ruler{position:relative;padding:34px 0 28px}
+.track{position:relative;height:42px;border-radius:21px;background:rgba(255,255,255,.65);box-shadow:inset 0 0 0 2px rgba(42,30,74,.15);overflow:visible}
+.seg{position:absolute;top:0;bottom:0;transition:left .8s cubic-bezier(.34,1.56,.64,1),width .8s cubic-bezier(.34,1.56,.64,1)}
+#sLived{background:#B9A8FF;border-radius:21px 0 0 21px}
+#sAhead{background:linear-gradient(90deg,#19B37D,#5FE0AE)}
+.seg.lost{background:repeating-linear-gradient(45deg,#FF6B57 0 8px,#FF9A8B 8px 12px);background-size:34px 34px;animation:stripes 1.2s linear infinite}
+.seg.gainseg{background:repeating-linear-gradient(45deg,#FFB627 0 8px,#FFD166 8px 12px);background-size:34px 34px;animation:stripes 1.2s linear infinite}
+@keyframes stripes{to{background-position:34px 0}}
+.mk{position:absolute;top:-8px;bottom:-8px;width:4px;margin-left:-2px;border-radius:2px;transition:left .8s cubic-bezier(.34,1.56,.64,1)}
+#mNow{background:#2A1E4A}#mEst{background:#E5484D;box-shadow:0 0 0 3px rgba(255,255,255,.8)}
+.mk i{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font-style:normal;font-weight:800;font-size:13px;white-space:nowrap;background:#fff;color:#2A1E4A;padding:2px 8px;border-radius:99px}
+#mEst i{background:#E5484D;color:#fff}
+.hidelab i,.hidelab#idealLab{visibility:hidden}
+#idealLab{position:absolute;top:50%;transform:translate(calc(-100% - 6px),-50%);font-weight:800;font-size:13px;color:#fff;white-space:nowrap;transition:left .8s cubic-bezier(.34,1.56,.64,1);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.ticks{position:relative;height:18px;margin-top:6px}
+.ticks span{position:absolute;transform:translateX(-50%);font-size:13px;font-weight:700;opacity:.7}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+@media(max-width:520px){.ticks span.odd{display:none}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:700}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.sample{font-size:13px;margin:0;opacity:.8;font-weight:600}
 </style>
 <header class="top band">
+ <div class="sky" aria-hidden="true"><div class="rays"></div><div class="sunglow"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <span class="bub" style="left:8%;background:#FF8FB1;animation-delay:-1s"></span><span class="bub" style="left:22%;background:#3FA7F5;animation-delay:-4s;width:9px;height:9px"></span><span class="bub" style="left:41%;background:#FFB627;animation-delay:-7s"></span><span class="bub" style="left:57%;background:#19B37D;animation-delay:-2.5s;width:8px;height:8px"></span><span class="bub" style="left:73%;background:#7B5CFA;animation-delay:-5.5s"></span><span class="bub" style="left:90%;background:#FF6B57;animation-delay:-8s;width:10px;height:10px"></span></div>
  <div class="wrap">
   <div class="hd">
    <div>
-    <p class="eye">Lifespan · habits · evidence</p>
-    <div class="rule"></div>
-    <h1>How many years are your habits worth?</h1>
-    <p>Answer 22 short questions. Every answer shows the years it <em>adds</em> or takes away, and the gauge below redraws as you go.</p>
+    <ul class="chips"><li>Free</li><li>3 minutes</li><li>Evidence-weighted</li></ul>
+    <h1>How many years are your <span>habits</span> worth?</h1>
+    <p class="lead">Answer 22 quick questions. Every answer shows the years it adds or takes away, and your life gauge redraws as you go.</p>
    </div>
-   <div class="tot" aria-live="polite">
+   <div class="rcard" aria-live="polite">
     <svg class="glass" viewBox="0 0 92 140" aria-hidden="true" id="hg"></svg>
-    <div><small>Estimated age at death</small><div class="big" id="age">—</div><span class="netpill" id="net">—</span><p class="cheer" id="cheer"></p></div>
+    <div><small>Estimated age at death</small><div class="big" id="age">—</div><br><span class="netpill" id="net">—</span><p class="cheer" id="cheer"></p></div>
    </div>
   </div>
-  <div class="ruler" id="ruler" role="img" aria-label="Life gauge showing years lived, years ahead and years lost"></div>
-  <div class="legend"><span><i style="background:#A9BCAE"></i>Years lived</span><span><i style="background:#3E8F5E"></i>Years ahead</span><span><i style="background:#C4553F"></i>Years your habits cost</span><span><i style="background:#BC8D48"></i>Gained beyond ideal</span></div>
+  <div class="ruler" role="img" aria-label="Life gauge showing years lived, years ahead and years lost or gained">
+   <div class="track" id="ruler"><span class="seg" id="sLived"></span><span class="seg" id="sAhead"></span><span class="seg lost" id="sDiff"></span><span id="idealLab"></span><span class="mk" id="mNow"><i></i></span><span class="mk" id="mEst"><i></i></span></div>
+   <div class="ticks" id="ticks"></div>
+  </div>
+  <div class="legend"><span><i style="background:#B9A8FF"></i>Years lived</span><span><i style="background:#19B37D"></i>Years ahead</span><span><i style="background:#FF6B57"></i>Years your habits cost</span><span><i style="background:#FFB627"></i>Gained beyond ideal</span></div>
   <p class="sample" id="samplenote">Sample answers for an example person are loaded. Change any answer, or press “Start blank”.</p>
  </div>
 </header>
@@ -109,35 +149,40 @@ button{cursor:pointer}
 <style>
 .main .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.nav a{padding:8px 14px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:500;font-size:14px;border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
-.nav a:hover{border-color:var(--gold)}
-.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;padding:18px;background:var(--card);border:1px solid var(--line);margin-bottom:26px}
-.prof label{font-weight:600;font-size:15px;display:block}
-.prof input[type=number]{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px;min-height:44px}
-.prof input[type=range]{width:100%;accent-color:#BC8D48;margin-top:12px;min-height:30px}
+.nav a{padding:8px 16px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;border:2px solid var(--line);border-radius:99px;min-height:42px;display:inline-flex;align-items:center;transition:transform .15s,border-color .15s}
+.nav a:hover{border-color:var(--grape);transform:translateY(-2px)}
+.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;padding:18px;background:var(--card);border:2px solid var(--line);border-radius:22px;margin-bottom:28px}
+.prof label{font-weight:800;font-size:15px;display:block}
+.prof input[type=number]{width:100%;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);margin-top:6px;min-height:44px}
+.prof input[type=range]{width:100%;accent-color:#6C4BF4;margin-top:12px;min-height:30px}
 .hint{font-size:13px;color:var(--soft);margin:4px 0 0}
-.sec{margin-bottom:34px}
+.sec{margin-bottom:36px}
 .sh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.ic{width:56px;height:56px;background:var(--pine);display:grid;place-items:center;flex:none}
-.ic svg{width:40px;height:40px}
-.sh h2{font-size:28px}
-.sh p{margin:2px 0 0;color:var(--soft);font-size:14px}
-.q{padding:16px 0;border-top:1px solid var(--line)}
-.q h3{font-size:17px;line-height:1.35;letter-spacing:0;margin:0 0 4px}
+.ic{width:60px;height:60px;border-radius:20px;display:grid;place-items:center;flex:none;box-shadow:0 5px 0 rgba(42,30,74,.15);transition:transform .3s}
+.sec:hover .ic{transform:rotate(-6deg) scale(1.05)}
+.ic svg{width:42px;height:42px}
+.sh h2{font-size:30px}
+.sh p{margin:2px 0 0;color:var(--soft);font-size:14px;font-weight:600}
+.q{padding:16px 0;border-top:2px dashed var(--line)}
+.q h3{font-family:Nunito,sans-serif;font-weight:800;font-size:17px;line-height:1.35;letter-spacing:0;margin:0 0 4px}
 .q .why{font-size:13px;color:var(--soft);margin:0 0 10px}
 .opts{display:grid;gap:8px}
-.opt{display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:44px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .15s,background .15s}
+.opt{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:46px;border:2px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:#B9A8FF;transform:translateX(3px)}
 .opt input{position:absolute;opacity:0;pointer-events:none}
-.opt .t{flex:1;font-size:15px}
-.opt .y{font-weight:600;font-size:14px;padding:3px 10px;white-space:nowrap;background:var(--bg)}
-.opt .y.n{color:var(--lossT);background:color-mix(in srgb,var(--loss) 13%,transparent)}
-.opt .y.p{color:var(--gainT);background:color-mix(in srgb,var(--gain) 15%,transparent)}
-.opt:hover{border-color:var(--sage)}
-.opt:has(input:checked){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card));box-shadow:inset 4px 0 0 var(--gold)}
-.opt:has(input:focus-visible){outline:3px solid var(--gold)}
-.grade{font-size:12px;font-weight:500;color:var(--soft);margin-left:6px}
-.bmi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px;font-size:14px;color:var(--soft)}
-.bmi input{width:6.5em;font-size:16px;padding:8px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.opt .t{flex:1;font-size:15px;font-weight:600}
+.opt .y{font-weight:800;font-size:14px;padding:3px 11px;border-radius:99px;white-space:nowrap;background:var(--bg);color:var(--soft)}
+.opt .y.n{color:var(--lossT);background:color-mix(in srgb,var(--coral) 14%,transparent)}
+.opt .y.p{color:var(--gainT);background:color-mix(in srgb,var(--mint) 16%,transparent)}
+.opt:has(input:checked){border-color:var(--grape);background:color-mix(in srgb,var(--grape) 10%,var(--card))}
+.opt:has(input:checked) .t::before{content:"✓ ";color:var(--grape);font-weight:800}
+.opt:has(input:focus-visible){outline:3px solid var(--grape)}
+.opt.pop{animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+.opt.pop .y{animation:pop .45s .05s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+.grade{font-size:12px;font-weight:700;color:var(--soft);margin-left:6px;background:var(--line);padding:1px 8px;border-radius:99px;white-space:nowrap}
+.bmi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px;font-size:14px;color:var(--soft);font-weight:700}
+.bmi input{width:6.5em;font-size:16px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
 .bmi b{color:var(--ink)}
 </style>
 <main class="main band">
@@ -152,42 +197,48 @@ button{cursor:pointer}
   </div>
 
 <style>
-.panel{position:sticky;top:16px;padding:22px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold)}
-.panel h2{font-size:26px;margin-bottom:4px}
-.panel h3{font-size:19px;margin:20px 0 10px}
+.panel{position:sticky;top:16px;padding:22px;background:var(--card);border:2px solid var(--line);border-radius:26px;box-shadow:0 10px 0 color-mix(in srgb,var(--grape) 14%,transparent)}
+.panel h2{font-size:28px;margin-bottom:4px}
+.panel h3{font-size:20px;margin:22px 0 10px}
 .panel .sub{color:var(--soft);font-size:14px;margin:0 0 16px}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:6px}
-.figs div{background:var(--bg);padding:10px 12px;border:1px solid var(--line)}
-.figs b{display:block;font-weight:600;font-size:24px;white-space:nowrap}
-.figs span{font-size:13px;color:var(--soft)}
+.figs div{padding:12px 14px;border-radius:18px}
+.figs div:nth-child(1){background:color-mix(in srgb,var(--coral) 14%,var(--card))}
+.figs div:nth-child(2){background:color-mix(in srgb,var(--sky) 14%,var(--card))}
+.figs div:nth-child(3){background:color-mix(in srgb,var(--sun) 20%,var(--card))}
+.figs div:nth-child(4){background:color-mix(in srgb,var(--mint) 16%,var(--card))}
+.figs b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:26px;white-space:nowrap}
+.figs span{font-size:13px;color:var(--soft);font-weight:700}
 .bars{display:grid;gap:7px}
-.br{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;align-items:center;gap:8px;font-size:14px}
+.br{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;align-items:center;gap:8px;font-size:14px;font-weight:600}
 .br .tr{position:relative;height:16px}
-.br .tr::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line)}
-.br .bx{position:absolute;top:0;height:16px;transition:width .35s,left .35s}
-.br .zd{position:absolute;left:50%;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--soft);opacity:.6}
-.br .v{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.br .tr::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--line)}
+.br .bx{position:absolute;top:0;height:16px;border-radius:8px;transition:width .6s cubic-bezier(.34,1.56,.64,1),left .6s cubic-bezier(.34,1.56,.64,1)}
+.br .zd{position:absolute;left:50%;top:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--soft);opacity:.5}
+.br .v{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lev{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.lev li{background:var(--bg);border:1px solid var(--line);padding:10px 12px;font-size:14px}
+.lev li{background:color-mix(in srgb,var(--coral) 8%,var(--card));border:2px solid color-mix(in srgb,var(--coral) 30%,var(--line));border-radius:14px;padding:10px 12px;font-size:14px;font-weight:600}
 .lev li b{color:var(--lossT);white-space:nowrap}
-.lev.good li{border-color:color-mix(in srgb,var(--gain) 45%,var(--line));background:color-mix(in srgb,var(--gain) 8%,var(--card))}
+.lev.good li{border-color:color-mix(in srgb,var(--mint) 40%,var(--line));background:color-mix(in srgb,var(--mint) 9%,var(--card))}
 .lev.good li b{color:var(--gainT)}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.btn{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center}
-.btn.pri{background:var(--gold);border-color:var(--gold);color:var(--night)}
-.btn.pri:hover{background:#cf9f58}
-.btn:disabled{opacity:.6;cursor:wait}
-.planbox{margin-top:20px;padding:16px;background:color-mix(in srgb,var(--gold) 9%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line))}
-.pl{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;font-size:14px}
+.planbox{margin-top:20px;padding:18px;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--sun) 22%,var(--card)),color-mix(in srgb,var(--pink) 18%,var(--card)));border:2px solid color-mix(in srgb,var(--sun) 50%,var(--line))}
+.pl{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:2px dashed color-mix(in srgb,var(--sun) 40%,var(--line));cursor:pointer;font-size:14px;font-weight:600}
 .pl:first-child{border-top:0}
-.pl input{width:20px;height:20px;margin-top:1px;accent-color:#BC8D48;flex:none}
+.pl input{width:22px;height:22px;margin-top:0;accent-color:#6C4BF4;flex:none}
 .pl .tx{flex:1}
-.pl .g{font-weight:600;color:var(--gainT);white-space:nowrap}
-.planres{margin-top:8px;padding:10px 12px;background:var(--night);color:var(--paperc);font-size:15px}
-.planres b{color:#e3bd7e;font-size:20px;white-space:nowrap}
-.toast{font-size:13px;color:var(--soft);min-height:1.4em;margin:8px 0 0}
+.pl .g{font-weight:800;color:var(--gainT);white-space:nowrap}
+.planres{margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--plum);color:#fff;font-size:15px;font-weight:700}
+.planres b{color:#FFD166;font-family:Fredoka,sans-serif;font-size:24px;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{min-height:46px;padding:8px 20px;border:2px solid var(--ink);border-radius:99px;background:transparent;color:var(--ink);font-weight:800;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 25%,transparent)}
+.btn.pri{background:var(--grape);border-color:var(--grape);color:#fff;box-shadow:0 4px 0 #4A2FC2}
+.btn.pri:hover{box-shadow:0 6px 0 #4A2FC2}
+.btn.pri:active{transform:translateY(2px);box-shadow:0 1px 0 #4A2FC2}
+.btn:disabled{opacity:.6;cursor:wait}
+.toast{font-size:13px;color:var(--soft);min-height:1.4em;margin:8px 0 0;font-weight:700}
 .mbar{display:none}
-@media(max-width:900px){.main .wrap{grid-template-columns:minmax(0,1fr)}.panel{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:10px;padding:10px max(16px,5vw);background:var(--night);color:var(--paperc);font-weight:600;border-top:2px solid var(--gold)}.mbar a{color:var(--gold)}body{padding-bottom:64px}}
+@media(max-width:900px){.main .wrap{grid-template-columns:minmax(0,1fr)}.panel{position:static}.mbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:5;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-radius:99px;background:var(--plum);color:#fff;font-weight:800;box-shadow:0 6px 20px rgba(42,30,74,.35)}.mbar a{color:#FFD166}body{padding-bottom:84px}}
 </style>
   <aside class="panel" id="res" aria-label="Your results">
    <h2>Your result</h2>
@@ -205,7 +256,7 @@ button{cursor:pointer}
     <p class="sub" style="margin-bottom:10px">Tick changes to see what they’d do together. Your answers don’t change until you press Apply.</p>
     <div id="plan"></div>
     <div class="planres" id="planRes"></div>
-    <div class="acts" style="margin-top:10px"><button class="btn pri" id="bApply">Apply these changes</button></div>
+    <div class="acts" style="margin-top:12px"><button class="btn pri" id="bApply">Apply these changes</button></div>
    </div>
    <h3>What you’re doing right</h3>
    <ol class="lev good" id="good"></ol>
@@ -220,26 +271,25 @@ button{cursor:pointer}
 <div class="mbar" id="mbar"><span id="mTxt">—</span><a href="#res">See breakdown</a></div>
 
 <style>
-.talk{background:var(--pine);color:var(--paperc)}
-.talk .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:24px}
-.talk h2{font-size:30px;margin-bottom:6px}
-.talk .lead{color:#C6D2C7;margin:0 0 16px;font-size:15px}
-.fcard{background:var(--night);border:1px solid #2c4636;padding:22px;display:flex;flex-direction:column}
+.talk{background:linear-gradient(120deg,#6C4BF4 0%,#A14BD8 50%,#FF6B57 100%);color:#fff;position:relative;overflow:hidden}
+.talk .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:24px;position:relative}
+.talk h2{font-size:32px;margin-bottom:6px}
+.talk .lead{color:var(--soft);margin:0 0 16px;font-size:15px;font-weight:600}
+.fcard{background:var(--card);color:var(--ink);border-radius:26px;padding:24px;display:flex;flex-direction:column;box-shadow:0 10px 0 rgba(42,30,74,.2)}
 .fcard form{display:grid;gap:14px;margin-top:auto}
-.fcard label{font-weight:500;font-size:15px}
-.fcard input[type=email],.fcard input[type=text],.fcard textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid #3E5B4A;background:#0a170f;color:var(--paperc);min-height:44px;margin-top:6px}
+.fcard label{font-weight:800;font-size:15px}
+.fcard input[type=email],.fcard input[type=text],.fcard textarea{width:100%;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);min-height:44px;margin-top:6px}
 .fcard textarea{min-height:110px;resize:vertical}
-.fcard input::placeholder,.fcard textarea::placeholder{color:#6E8878}
 .stars{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.stars button{width:46px;height:46px;border:1px solid #3E5B4A;background:#0a170f;color:#6E8878;font-size:22px;line-height:1}
-.stars button[aria-pressed=true]{color:var(--night);background:var(--gold);border-color:var(--gold)}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#C6D2C7}
-.chk input{width:20px;height:20px;margin-top:2px;accent-color:#BC8D48;flex:none}
+.stars button{width:48px;height:48px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--soft);font-size:24px;line-height:1;transition:transform .15s}
+.stars button:hover{transform:scale(1.12) rotate(-8deg)}
+.stars button[aria-pressed=true]{color:#fff;background:var(--sun);border-color:var(--sun);animation:pop .35s ease}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--soft)}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:#6C4BF4;flex:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.msg{font-size:14px;min-height:1.4em;margin:0}
-.msg.ok{color:#7fd1a0}.msg.err{color:#f08a74}
-.talk .btn{border-color:var(--gold);color:var(--night);background:var(--gold);justify-self:start}
-.talk .btn:hover{background:#cf9f58}
+.msg{font-size:14px;min-height:1.4em;margin:0;font-weight:700}
+.msg.ok{color:var(--gainT)}.msg.err{color:var(--lossT)}
+.fcard .btn{justify-self:start}
 </style>
 <section class="talk band" id="talk">
  <div class="wrap">
@@ -247,23 +297,23 @@ button{cursor:pointer}
    <h2>Was this useful?</h2>
    <p class="lead">Tell us what worked, what felt off, or what to add. We read every note.</p>
    <form id="fbForm" novalidate>
-    <div><span style="font-weight:500;font-size:15px" id="rateL">Your rating</span><div class="stars" role="group" aria-labelledby="rateL" id="stars"></div></div>
+    <div><span style="font-weight:800;font-size:15px" id="rateL">Your rating</span><div class="stars" role="group" aria-labelledby="rateL" id="stars"></div></div>
     <div><label for="fbText">Your feedback</label><textarea id="fbText" maxlength="2000" placeholder="e.g., I’d like a question on screen time"></textarea></div>
     <label class="chk"><input type="checkbox" id="fbAttach"><span>Attach my result summary (estimated age and net years only, no answers or personal details)</span></label>
     <div class="hp" aria-hidden="true"><label for="fbWeb">Website</label><input id="fbWeb" type="text" tabindex="-1" autocomplete="off"></div>
-    <button class="btn" type="submit" id="fbBtn">Send feedback</button>
+    <button class="btn pri" type="submit" id="fbBtn">Send feedback</button>
     <p class="msg" id="fbMsg" aria-live="polite"></p>
    </form>
   </div>
   <div class="fcard">
    <h2>Want more tools like this?</h2>
-   <p class="lead">STHYR builds eccentric but insightful tools — calculators that turn research into a number you can act on. Leave your email and we’ll tell you when the next one is out. No spam; reply to any email to unsubscribe.</p>
+   <p class="lead">We build eccentric but insightful tools — calculators that turn research into a number you can act on. Leave your email and we’ll tell you when the next one is out. No spam; reply to any email to unsubscribe.</p>
    <form id="subForm" novalidate>
     <div><label for="subName">First name (optional)</label><input id="subName" type="text" maxlength="80" autocomplete="given-name"></div>
     <div><label for="subEmail">Email</label><input id="subEmail" type="email" maxlength="200" autocomplete="email" required placeholder="you@example.com"></div>
-    <label class="chk"><input type="checkbox" id="subOk"><span>Yes, email me about new STHYR tools.</span></label>
+    <label class="chk"><input type="checkbox" id="subOk"><span>Yes, email me about new tools from STHYR.</span></label>
     <div class="hp" aria-hidden="true"><label for="subWeb">Website</label><input id="subWeb" type="text" tabindex="-1" autocomplete="off"></div>
-    <button class="btn" type="submit" id="subBtn">Keep me posted</button>
+    <button class="btn pri" type="submit" id="subBtn">Keep me posted</button>
     <p class="msg" id="subMsg" aria-live="polite"></p>
    </form>
   </div>
@@ -271,17 +321,17 @@ button{cursor:pointer}
 </section>
 
 <style>
-.how{background:var(--night);color:var(--paperc)}
+.how{background:var(--plum);color:#F7F2FF}
 .how .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:24px 40px}
-.how h2{font-size:34px;grid-column:1/-1}
-.how h3{font-size:19px;margin-bottom:6px;color:var(--gold)}
-.how p,.how li{color:#C6D2C7;font-size:15px;margin:0 0 8px}
+.how h2{font-size:36px;grid-column:1/-1}
+.how h3{font-size:20px;margin-bottom:6px;color:#FFD166}
+.how p,.how li{color:#D9CCFF;font-size:15px;margin:0 0 8px}
 .how ul{padding-left:18px;margin:0}
-.how a{color:var(--paperc)}
-.foot{background:var(--night);color:#A9BCAE;border-top:1px solid #2c4636;font-size:13px}
+.how a{color:#fff}
+.foot{background:#1F1538;color:#B9AFD6;font-size:13px}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
-.foot a{color:var(--gold)}
-.foot img{height:28px;width:auto;display:block}
+.foot a{color:#FFD166;font-weight:700}
+.foot img{height:26px;width:auto;display:block}
 </style>
 <section class="how band" id="how">
  <div class="wrap">
@@ -297,25 +347,25 @@ button{cursor:pointer}
    <li><a href="https://doi.org/10.1016/S2542-5196(24)00248-1">Jaganathan et al., Lancet Planet Health 2024</a> — air, India</li>
    <li><a href="https://doi.org/10.1161/CIRCULATIONAHA.117.032047">Li et al., Circulation 2018</a> — combined habits</li>
    <li><a href="https://doi.org/10.1016/S2468-2667(17)30075-0">Elovainio et al., Lancet Public Health 2017</a> — social ties</li></ul></div>
-  <div><h3>Privacy</h3><p>Your answers stay in your browser and are never sent anywhere. Only what you type into the feedback or email forms reaches STHYR, and the PDF report is created on your own device.</p></div>
+  <div><h3>Privacy</h3><p>Your answers stay in your browser and are never sent anywhere. Only what you type into the feedback or email forms reaches us, and the PDF report is created on your own device.</p></div>
  </div>
 </section>
 <footer class="foot band">
  <div class="wrap">
-  <a href="https://sthyr.in"><img src="https://sthyr.in/brand/sthyr-lockup-compact-reversed.svg" alt="STHYR" width="112" height="28"></a>
+  <a href="https://sthyr.in"><img src="https://sthyr.in/brand/sthyr-lockup-compact-reversed.svg" alt="STHYR" width="104" height="26"></a>
   <span>An educational estimate from population averages in mostly observational studies — not a forecast for any one person, and not medical advice.</span>
-  <a href="https://sthyr.in">sthyr.in</a>
+  <a href="https://sthyr.in">Explore STHYR →</a>
  </div>
 </footer>
 
 <script>
 {
 const S=[
- {id:"hab",t:"Habits",ic:"i-hab",d:"Tobacco, alcohol and food"},
- {id:"air",t:"Air & surroundings",ic:"i-air",d:"Pollution, indoor filtering and green space"},
- {id:"body",t:"Body & numbers",ic:"i-body",d:"Weight, sugar, pressure, cholesterol, check-ups"},
- {id:"move",t:"Movement & rest",ic:"i-move",d:"Activity, sitting, strength and sleep"},
- {id:"mind",t:"Mind & people",ic:"i-mind",d:"Stress, work hours, relationships, purpose, a dog"}];
+ {id:"hab",c:"#FF6B57",t:"Habits",ic:"i-hab",d:"Tobacco, alcohol and food"},
+ {id:"air",c:"#3FA7F5",t:"Air & surroundings",ic:"i-air",d:"Pollution, indoor filtering and green space"},
+ {id:"body",c:"#F2547D",t:"Body & numbers",ic:"i-body",d:"Weight, sugar, pressure, cholesterol, check-ups"},
+ {id:"move",c:"#19B37D",t:"Movement & rest",ic:"i-move",d:"Activity, sitting, strength and sleep"},
+ {id:"mind",c:"#7B5CFA",t:"Mind & people",ic:"i-mind",d:"Stress, work hours, relationships, purpose, a dog"}];
 const Q=[
  {id:"tob",s:"hab",n:"Tobacco",g:"A",q:"Do you smoke or chew tobacco?",w:"‘Light’, ‘ultra’ and ‘strong’ brands carry the same risk. Quitting helps far more than cutting down.",o:[["Never used tobacco",0],["Quit 15+ years ago, or before age 35",-.5],["Quit 5–15 years ago",-1.5],["Quit less than 5 years ago",-3],["Chew tobacco / gutka / khaini daily, no smoking",-2.5],["Smoke occasionally, under 1 a day",-4.5],["Smoke 1–5 cigarettes or bidis a day",-5.5],["Smoke 6–10 a day",-7.5],["Smoke 11–20 a day",-10],["Smoke more than 20 a day",-11.5]]},
  {id:"alc",s:"hab",n:"Alcohol",g:"A/B",q:"How much do you drink? (1 peg = 30 ml spirits ≈ 10 g alcohol)",w:"No credit is given for ‘moderate’ drinking. Six or more pegs in one sitting counts as a binge.",o:[["None",0],["Up to 7 pegs a week, never more than 3 at a time",-.3],["8–14 pegs a week, no binges",-.5],["15–25 pegs a week",-1.5],["Binge: 6+ pegs in one sitting, at least weekly",-3],["More than 25 pegs a week",-4.5]]},
@@ -350,7 +400,7 @@ const fy=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1).replace(/\.0$/,"")+(Ma
 const cls=v=>v<0?"n":v>0?"p":"";
 
 $("nav").innerHTML=S.map(s=>`<a href="#s-${s.id}">${s.t}</a>`).join("")+`<a href="#talk">Feedback</a><a href="#how">How it works</a>`;
-$("qs").innerHTML=S.map(s=>`<section class="sec" id="s-${s.id}"><div class="sh"><div class="ic"><svg aria-hidden="true"><use href="#${s.ic}"/></svg></div><div><h2>${s.t}</h2><p>${s.d}</p></div></div>`+
+$("qs").innerHTML=S.map(s=>`<section class="sec" id="s-${s.id}"><div class="sh"><div class="ic" style="background:${s.c}"><svg aria-hidden="true"><use href="#${s.ic}"/></svg></div><div><h2>${s.t}</h2><p>${s.d}</p></div></div>`+
  Q.filter(q=>q.s===s.id).map(q=>`<div class="q" role="radiogroup" aria-labelledby="h-${q.id}"><h3 id="h-${q.id}">${q.q}<span class="grade">Evidence ${q.g}</span></h3><p class="why">${q.w}</p>`+
  (q.id==="bmi"?`<div class="bmi"><label for="bh">Height cm</label><input id="bh" type="number" value="175" min="120" max="220"><label for="bw">Weight kg</label><input id="bw" type="number" value="78" min="30" max="250"><span>BMI <b id="bv">—</b></span></div>`:"")+
  `<div class="opts">`+q.o.map((o,i)=>`<label class="opt"><input type="radio" name="${q.id}" value="${i}" id="${q.id}-${i}"><span class="t">${o[0]}</span><span class="y" id="y-${q.id}-${i}"></span></label>`).join("")+`</div></div>`).join("")+`</section>`).join("");
@@ -368,30 +418,32 @@ function calc(A){
  const prot=Q.filter(q=>!q.m).map(q=>{const yy=v[q.id],wo=Math.min(...q.o.map(o=>o[1]));return[q,yy-wo,yy]});
  return{v,adj,net,prot};}
 
+const pct=a=>Math.min(100,Math.max(0,a));
 function drawRuler(age,est,ideal){
- const box=$("ruler"),W=box.clientWidth,H=box.clientHeight,l=8,r=W-8,y=40,h=40,x=a=>l+(r-l)*Math.min(100,Math.max(0,a))/100,small=W<520;
- let t="";for(let a=0;a<=100;a+=small?20:10)t+=`<line x1="${x(a)}" x2="${x(a)}" y1="${y+h}" y2="${y+h+8}" stroke="#A9BCAE"/><text x="${x(a)}" y="${y+h+24}" fill="#A9BCAE" text-anchor="${a===100?"end":a===0?"start":"middle"}">${a}</text>`;
- for(let a=0;a<=100;a+=2)if(a%10)t+=`<line x1="${x(a)}" x2="${x(a)}" y1="${y+h}" y2="${y+h+4}" stroke="#3E5B4A"/>`;
- const lo=Math.min(est,ideal),hi=Math.max(est,ideal),gain=est>ideal;
- const lab=(xx,txt,col)=>`<text x="${Math.min(W-6,Math.max(6,xx))}" y="${y-12}" fill="${col}" text-anchor="${xx<60?"start":xx>W-60?"end":"middle"}" font-weight="600">${txt}</text>`;
- box.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><rect x="${l}" y="${y}" width="${r-l}" height="${h}" fill="#153A26" stroke="#3E5B4A"/>
- <rect x="${l}" y="${y}" width="${x(age)-l}" height="${h}" fill="#A9BCAE"/>
- <rect x="${x(age)}" y="${y}" width="${Math.max(0,x(Math.min(est,ideal))-x(age))}" height="${h}" fill="#3E8F5E"/>
- <rect x="${x(lo)}" y="${y}" width="${Math.max(0,x(hi)-x(lo))}" height="${h}" fill="${gain?"#BC8D48":"url(#hatch)"}"/>
- <rect x="${l}" y="${y}" width="${r-l}" height="${h/3}" fill="#fff" opacity=".08"/>${t}
- <line x1="${x(age)}" x2="${x(age)}" y1="${y-6}" y2="${y+h}" stroke="#F5F3EE" stroke-width="2"/>
- <line x1="${x(est)}" x2="${x(est)}" y1="${y-6}" y2="${y+h+2}" stroke="#BC8D48" stroke-width="3"/>
- ${lab(x(age),"Now "+age,"#F5F3EE")}${Math.abs(x(est)-x(age))>70?lab(x(est),"Estimate "+est.toFixed(0),"#e3bd7e"):""}
- ${Math.abs(x(ideal)-x(est))>60?`<text x="${Math.min(W-10,x(ideal)-4)}" y="${y+h/2+5}" fill="#fff" text-anchor="end" font-weight="600">Ideal ${ideal}</text>`:""}</svg>`;}
-
+ const lo=Math.min(est,ideal),hi=Math.max(est,ideal),gain=est>ideal,set=(id,l,w)=>{const e=$(id);e.style.left=l+"%";e.style.width=Math.max(0,w)+"%"};
+ set("sLived",0,pct(age));set("sAhead",pct(age),pct(lo)-pct(age));set("sDiff",pct(lo),pct(hi)-pct(lo));
+ $("sDiff").className="seg "+(gain?"gainseg":"lost");
+ $("mNow").style.left=pct(age)+"%";$("mNow").querySelector("i").textContent="Now "+age;
+ $("mEst").style.left=pct(est)+"%";$("mEst").querySelector("i").textContent="Estimate "+est.toFixed(0);
+ $("mEst").classList.toggle("hidelab",Math.abs(pct(est)-pct(age))<11);
+ const il=$("idealLab");il.textContent="Ideal "+ideal;il.style.left=pct(ideal)+"%";il.classList.toggle("hidelab",Math.abs(pct(ideal)-pct(est))<7);}
 function drawGlass(age,est,ideal){
  const left=Math.max(0,est-age),tot=Math.max(1,ideal-age),f=Math.min(1,left/tot),lost=Math.max(0,1-f);
- $("hg").innerHTML=`<rect x="6" y="2" width="80" height="8" fill="#BC8D48"/><rect x="6" y="130" width="80" height="8" fill="#BC8D48"/>
- <path d="M14 10h64c0 26-24 40-26 60 2 20 26 34 26 60H14c0-26 24-40 26-60-2-20-26-34-26-60z" fill="#153A26" stroke="#A9BCAE" stroke-width="2"/>
- <clipPath id="cp"><path d="M14 10h64c0 26-24 40-26 60 2 20 26 34 26 60H14c0-26 24-40 26-60-2-20-26-34-26-60z"/></clipPath>
- <g clip-path="url(#cp)"><rect x="0" y="${10+(1-f)*58}" width="92" height="${f*58+2}" fill="url(#sand)"/><path d="M14 130 L46 ${Math.min(126,100+(1-f)*24)} L78 130z" fill="url(#sand)"/>${lost>0.01?`<rect x="0" y="${130-lost*22}" width="92" height="${lost*22}" fill="#C4553F" opacity=".9"/>`:""}</g>
- ${f>0.02?`<line x1="46" y1="68" x2="46" y2="122" stroke="#e3bd7e" stroke-width="2" stroke-dasharray="3 5"/>`:""}
- <path d="M20 14c2 18 14 30 20 46" stroke="url(#glass)" stroke-width="5" fill="none" stroke-linecap="round"/>`;}
+ $("hg").innerHTML=`<rect x="4" y="1" width="84" height="10" rx="5" fill="#2A1E4A"/><rect x="4" y="129" width="84" height="10" rx="5" fill="#2A1E4A"/>
+ <path d="M14 11h64c0 26-24 40-26 59 2 19 26 33 26 59H14c0-26 24-40 26-59-2-19-26-33-26-59z" fill="#fff" stroke="#2A1E4A" stroke-width="3"/>
+ <clipPath id="cp"><path d="M14 11h64c0 26-24 40-26 59 2 19 26 33 26 59H14c0-26 24-40 26-59-2-19-26-33-26-59z"/></clipPath>
+ <g clip-path="url(#cp)"><rect class="sandtop" x="0" y="${11+(1-f)*57}" width="92" height="${f*57+2}" fill="url(#sand)"/><path d="M14 129 L46 ${Math.min(125,100+(1-f)*24)} L78 129z" fill="url(#sand)"/>${lost>0.01?`<rect x="0" y="${129-lost*22}" width="92" height="${lost*22}" fill="#F2545B"/>`:""}</g>
+ ${f>0.02?`<line class="stream" x1="46" y1="68" x2="46" y2="122" stroke="#FF9F1C" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>`:""}
+ <path d="M21 16c2 18 13 30 19 45" stroke="#fff" stroke-opacity=".7" stroke-width="4" fill="none" stroke-linecap="round"/>`;}
+let shown=null,prevNet=null;
+function countTo(v){const el=$("age"),from=shown==null?v:shown,t0=performance.now(),dur=matchMedia("(prefers-reduced-motion: reduce)").matches?0:650;shown=v;
+ if(!dur||Math.abs(v-from)<.05){el.textContent=v.toFixed(1);return}
+ el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump");
+ const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=(from+(v-from)*e).toFixed(1);if(k<1&&shown===v)requestAnimationFrame(step)};requestAnimationFrame(step)}
+let parts=[],fxOn=false;
+function confetti(n){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=$("fx"),x=c.getContext("2d"),cols=["#FF6B57","#FFB627","#19B37D","#3FA7F5","#7B5CFA","#FF8FB1"];c.width=innerWidth;c.height=innerHeight;
+ for(let i=0;i<n;i++)parts.push({x:innerWidth*(.3+Math.random()*.4),y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,r:Math.random()*6+4,c:cols[Math.random()*cols.length|0],a:Math.random()*6,s:(Math.random()-.5)*.3,life:0});
+ if(fxOn)return;fxOn=true;const tick=()=>{x.clearRect(0,0,c.width,c.height);parts=parts.filter(p=>p.life<110&&p.y<c.height+20);parts.forEach(p=>{p.life++;p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-p.life/110);x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(parts.length)requestAnimationFrame(tick);else{fxOn=false;x.clearRect(0,0,c.width,c.height)}};requestAnimationFrame(tick)}
 
 const UP={tob:i=>i>=4?3:-1,air:()=>-1,dm:i=>i===1?0:i>=3?2:-1,bp:i=>i===1?0:i>=3?2:-1,ldl:i=>i===5?0:i>=1&&i<=3?4:-1};
 const ULBL={tob:"Quit tobacco now (the gain keeps growing for 15 years)",ldl:i=>i===5?"Get LDL tested and treat it if high":"Bring LDL into range with treatment"};
@@ -403,7 +455,7 @@ function render(){
  const {v,adj,net,prot}=calc();
  Q.forEach(q=>q.o.forEach((o,i)=>{const yy=q.m?-v.air*(1-o[1]):o[1];const e=$(`y-${q.id}-${i}`);e.textContent=q.m&&o[1]===1?"no change":fy(yy);e.className="y "+cls(yy)}));
  const age=st.age,ideal=st.ideal,est=Math.max(age+1,ideal+net),lo=Math.max(age+1,ideal+(net<0?1.4:.6)*net),hi=Math.max(age+1,ideal+(net<0?.6:1.4)*net);
- $("age").textContent=est.toFixed(1);$("net").textContent=fy(net)+" vs ideal habits";$("net").style.background=net<0?"#C4553F":"#3E8F5E";
+ countTo(est);$("net").textContent=fy(net)+" vs ideal habits";$("net").className="netpill "+(net<0?"neg":"pos");if(prevNet!==null&&net-prevNet>=.95&&!window.__applying)confetti(90);prevNet=net;
  $("fNet").textContent=fy(net);$("fNet").style.color=net<0?"var(--lossT)":"var(--gainT)";$("fRange").textContent=lo.toFixed(0)+"–"+hi.toFixed(0);$("fGain").textContent=fy(Math.max(0,-net)).replace("+","");
  const pt=prot.reduce((a,p)=>a+p[1],0);$("fProt").textContent=fy(pt).replace("+","");
  const gd=prot.filter(p=>p[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
@@ -425,7 +477,7 @@ function render(){
  last={v,adj,net,prot,est,lo,hi,pt,lv,gd,age,ideal,pc,est2};
  return last;}
 
-document.addEventListener("change",e=>{const t=e.target;if(t.type==="radio"&&t.closest(".opts")){st.a[t.name]=+t.value;st.sample=false;st.plan=null;render()}});
+document.addEventListener("change",e=>{const t=e.target;if(t.type==="radio"&&t.closest(".opts")){st.a[t.name]=+t.value;st.sample=false;st.plan=null;render();const o=t.closest(".opt");o.classList.remove("pop");void o.offsetWidth;o.classList.add("pop");const g=$("hg");g.classList.remove("wig");void g.getBoundingClientRect();g.classList.add("wig")}});
 $("inAge").value=st.age;$("inIdeal").value=st.ideal;$("idealV").textContent=st.ideal;
 $("inAge").addEventListener("input",e=>{const n=+e.target.value;if(n>=18&&n<=99){st.age=n;render()}});
 $("inIdeal").addEventListener("input",e=>{st.ideal=+e.target.value;$("idealV").textContent=st.ideal;render()});
@@ -433,7 +485,7 @@ function bmi(){const h=+$("bh").value/100,w=+$("bw").value;if(h>1&&w>20){const b
 {const h=+$("bh").value/100,w=+$("bw").value;$("bv").textContent=(w/h/h).toFixed(1)}
 $("bh").addEventListener("input",bmi);$("bw").addEventListener("input",bmi);
 $("plan").addEventListener("change",e=>{const c=e.target;if(c.type!=="checkbox")return;const ups=upgrades();let sel=st.plan||ups.slice(0,3).map(u=>u.q.id);sel=c.checked?[...new Set([...sel,c.dataset.id])]:sel.filter(x=>x!==c.dataset.id);st.plan=sel;render()});
-$("bApply").addEventListener("click",()=>{const ups=upgrades(),pc=planCalc(ups);pc.chosen.forEach(u=>st.a[u.q.id]=u.t);st.plan=null;st.sample=false;render();$("toast").textContent=`Applied ${pc.chosen.length} change${pc.chosen.length>1?"s":""}. Your answers above have been updated.`});
+$("bApply").addEventListener("click",()=>{window.__applying=true;const ups=upgrades(),pc=planCalc(ups);pc.chosen.forEach(u=>st.a[u.q.id]=u.t);st.plan=null;st.sample=false;render();$("toast").textContent=`Applied ${pc.chosen.length} change${pc.chosen.length>1?"s":""}. Your answers above have been updated.`;window.__applying=false;confetti(160)});
 $("bBlank").addEventListener("click",()=>{st.plan=null;st.a=Object.assign({},BLANK);st.sample=false;render();$("toast").textContent="Reset to neutral answers. Now pick yours."});
 $("bSample").addEventListener("click",()=>{st.plan=null;st.a=Object.assign({},SAMPLE);st.sample=true;render();$("toast").textContent="Sample answers loaded."});
 const summary=()=>{const r=render();return`My Years Left estimate: ${r.est.toFixed(1)} years (${fy(r.net)} vs ideal habits). My choices protect ${fy(r.pt).replace("+","")}. Biggest levers: ${r.lv.map(([q,y])=>q.n+" "+fy(y)).join(", ")||"none"}. Try it: yearsleft.sthyr.in`};
@@ -448,20 +500,20 @@ async function makePdf(){
  const b=$("bPdf");b.disabled=true;b.textContent="Preparing…";
  try{await loadPdfLib()}catch(e){$("toast").textContent="Couldn’t load the PDF tool. Check your connection and try again.";b.disabled=false;b.textContent="Download PDF report";return}
  const r=render(),{jsPDF}=window.jspdf,d=new jsPDF({unit:"mm",format:"a4"}),W=210,M=16;
- const night=[14,31,22],pine=[21,58,38],gold=[188,141,72],paper=[245,243,238],sage=[169,188,174],loss=[196,85,63],gain=[62,143,94],ink=[14,31,22],soft=[86,108,94];
+ const night=[42,30,74],pine=[108,75,244],gold=[214,128,0],paper=[255,249,242],sage=[185,168,255],loss=[242,84,91],gain=[25,160,110],ink=[36,27,58],soft=[112,102,132];
  const fill=c=>d.setFillColor(...c),col=c=>d.setTextColor(...c),draw=c=>d.setDrawColor(...c);
  const today=new Date(),ds=today.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][today.getMonth()]+" "+today.getFullYear();
  fill(night);d.rect(0,0,W,52,"F");
  col(paper);d.setFont("helvetica","bold");d.setFontSize(18);d.text("STHYR",M,16);
  d.setFont("helvetica","normal");d.setFontSize(9);col(sage);d.text("YEARS LEFT  |  LIFESPAN HABIT REPORT",M+26,16);d.text(ds,W-M,16,{align:"right"});
- fill(gold);d.rect(M,21,18,.5,"F");
+ fill([255,182,39]);d.rect(M,21,18,.8,"F");
  col(paper);d.setFontSize(10);d.text("Estimated age at death",M,31);
  d.setFont("helvetica","bold");d.setFontSize(34);d.text(r.est.toFixed(1),M,45);
  d.setFontSize(12);col(r.net<0?[240,138,116]:[127,209,160]);d.text(fyp(r.net)+" vs ideal habits",M+40,44);
  d.setFont("helvetica","normal");d.setFontSize(9);col(sage);d.text(`Age now ${r.age}  |  Ideal-habits age ${r.ideal}  |  Plausible range ${r.lo.toFixed(0)}-${r.hi.toFixed(0)}`,W-M,44,{align:"right"});
  // ruler
  let y=62;const L=M,R=W-M,X=a=>L+(R-L)*Math.min(100,Math.max(0,a))/100,lo=Math.min(r.est,r.ideal),hi=Math.max(r.est,r.ideal);
- fill([230,236,231]);d.rect(L,y,R-L,8,"F");fill(sage);d.rect(L,y,X(r.age)-L,8,"F");fill(gain);d.rect(X(r.age),y,Math.max(0,X(lo)-X(r.age)),8,"F");fill(r.est>r.ideal?gold:loss);d.rect(X(lo),y,Math.max(0,X(hi)-X(lo)),8,"F");
+ fill([230,236,231]);d.rect(L,y,R-L,8,"F");fill(sage);d.rect(L,y,X(r.age)-L,8,"F");fill(gain);d.rect(X(r.age),y,Math.max(0,X(lo)-X(r.age)),8,"F");fill(r.est>r.ideal?[255,182,39]:loss);d.rect(X(lo),y,Math.max(0,X(hi)-X(lo)),8,"F");
  col(soft);d.setFontSize(7);for(let a=0;a<=100;a+=10){draw(soft);d.line(X(a),y+8,X(a),y+10);d.text(String(a),X(a),y+13,{align:"center"})}
  d.setFontSize(8);col(ink);d.text("Lived",L,y-1.5);col(gain);d.text("Years ahead",X(r.age)+1,y-1.5);col(r.net<0?loss:gold);if(X(hi)-X(lo)>8)d.text(r.net<0?"Lost to habits":"Gained",X(lo)+1,y-1.5);
  // key figures
@@ -486,13 +538,13 @@ async function makePdf(){
  const pl=r.pc.chosen.length?r.pc.chosen:upgrades().slice(0,3);
  if(pl.length){if(y>238){d.addPage();y=20}
   col(gold);d.setFont("helvetica","bold");d.setFontSize(11);d.text(r.pc.chosen.length?"Your plan to add years":"Suggested upgrades to add years",L,y);y+=5;d.setFont("helvetica","normal");d.setFontSize(8.5);
-  pl.forEach(u=>{const ln=d.splitTextToSize(asc(u.lb),R-L-26);fill(gold);d.rect(L,y-2.6,1.2,ln.length*4,"F");col(ink);d.text(ln,L+3,y);col(gain);d.setFont("helvetica","bold");d.text(fyp(u.g),R,y,{align:"right"});d.setFont("helvetica","normal");y+=ln.length*4+2});
+  pl.forEach(u=>{const ln=d.splitTextToSize(asc(u.lb),R-L-26);fill([255,182,39]);d.rect(L,y-2.6,1.2,ln.length*4,"F");col(ink);d.text(ln,L+3,y);col(gain);d.setFont("helvetica","bold");d.text(fyp(u.g),R,y,{align:"right"});d.setFont("helvetica","normal");y+=ln.length*4+2});
   if(r.pc.chosen.length){col(ink);d.setFont("helvetica","bold");d.text(`With these changes: estimated age ${r.est2.toFixed(1)} (${fyp(r.pc.net2-r.net)})`,L+3,y+1);d.setFont("helvetica","normal");y+=7}else y+=2}
  if(y>272){d.addPage();y=20}
  col(soft);d.setFontSize(7.5);
  const note="How it works: each answer's years come from published hazard ratios (years ~ ln(HR) / 0.087), weighed between mainstream and contrarian evidence, with automatic adjustments so overlapping factors are not counted twice. This is an educational estimate from population averages in mostly observational studies. It is not a forecast for any one person and not medical advice; discuss health decisions with a doctor.";
  d.text(d.splitTextToSize(note,R-L),L,y);
- for(let pg=1;pg<=d.getNumberOfPages();pg++){d.setPage(pg);fill(night);d.rect(0,285,W,12,"F");col(paper);d.setFontSize(8);d.text("Made with Years Left by STHYR  |  yearsleft.sthyr.in",M,292);col(gold);d.textWithLink("Explore STHYR: sthyr.in",W-M,292,{align:"right",url:"https://sthyr.in"})}
+ for(let pg=1;pg<=d.getNumberOfPages();pg++){d.setPage(pg);fill(night);d.rect(0,285,W,12,"F");col(paper);d.setFontSize(8);d.text("Made with Years Left by STHYR  |  yearsleft.sthyr.in",M,292);col([255,182,39]);d.textWithLink("Explore STHYR: sthyr.in",W-M,292,{align:"right",url:"https://sthyr.in"})}
  d.save(`Years-Left-report-${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}.pdf`);
  $("toast").textContent="Your PDF report has been downloaded.";b.disabled=false;b.textContent="Download PDF report";}
 $("bPdf").addEventListener("click",makePdf);
@@ -520,6 +572,7 @@ $("subForm").addEventListener("submit",async e=>{e.preventDefault();const em=$("
  if(ok){$("subEmail").value="";$("subName").value="";$("subOk").checked=false}});
 
 const ro=new ResizeObserver(()=>render());ro.observe($("ruler"));
+$("ticks").innerHTML=[0,10,20,30,40,50,60,70,80,90,100].map(a=>`<span style="left:${a}%" class="${a%20?"odd":""}">${a}</span>`).join("");
 render();
 }
 </script>
