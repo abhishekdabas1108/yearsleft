@@ -197,7 +197,7 @@ button{cursor:pointer}
   </div>
 
 <style>
-.panel{position:sticky;top:16px;padding:22px;background:var(--card);border:2px solid var(--line);border-radius:26px;box-shadow:0 10px 0 color-mix(in srgb,var(--grape) 14%,transparent)}
+.panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:22px;background:var(--card);border:2px solid var(--line);border-radius:26px;box-shadow:0 10px 0 color-mix(in srgb,var(--grape) 14%,transparent)}
 .panel h2{font-size:28px;margin-bottom:4px}
 .panel h3{font-size:20px;margin:22px 0 10px}
 .panel .sub{color:var(--soft);font-size:14px;margin:0 0 16px}
@@ -466,7 +466,7 @@ function render(){
  $("cheer").textContent=net>=0?"Your habits match or beat the ideal baseline. Keep it up.":net>-5?"Close to ideal: a few small changes could close the gap.":net>-12?`Plenty to win back. Your top lever alone is worth ${fy(-tl).replace("+","")}.`:`Big gains are within reach: your top lever alone is worth ${fy(-tl).replace("+","")}.`;
  $("mTxt").textContent=`Estimate ${est.toFixed(1)} · ${fy(net)}`;
  const rows=Q.map(q=>[q.n,v[q.id]]).concat(adj);const mx=Math.max(1,...rows.map(r=>Math.abs(r[1])));
- $("bars").innerHTML=rows.map(([n,y])=>{const w=Math.abs(y)/mx*50;const z=Math.abs(y)<.001;return`<div class="br"><span>${n}</span><span class="tr">${z?`<span class="zd" title="No impact"></span>`:`<span class="bx" style="left:${y<0?50-w:50}%;width:${w}%;background:${y<0?"var(--loss)":"var(--gain)"}"></span>`}</span><span class="v" style="color:${z?"var(--soft)":y<0?"var(--lossT)":"var(--gainT)"}">${z?"0":fy(y).replace(/ yrs?/,"")}</span></div>`}).join("");
+ $("bars").innerHTML=rows.map(([n,y])=>{const w=Math.abs(y)/mx*50;const z=Math.abs(y)<.001;return`<div class="br"><span>${n}</span><span class="tr">${z?`<span class="zd" title="No impact"></span>`:`<span class="bx" style="left:${y<0?50-w:50}%;width:${w}%;background:${y<0?"var(--coral)":"var(--mint)"}"></span>`}</span><span class="v" style="color:${z?"var(--soft)":y<0?"var(--lossT)":"var(--gainT)"}">${z?"0":fy(y).replace(/ yrs?/,"")}</span></div>`}).join("");
  const ups=upgrades(),pc=planCalc(ups),est2=Math.max(age+1,ideal+pc.net2);
  $("plan").innerHTML=ups.length?ups.map(u=>`<label class="pl"><input type="checkbox" data-id="${u.q.id}" ${pc.sel.includes(u.q.id)?"checked":""}><span class="tx">${u.lb}</span><span class="g">${fy(u.g)}</span></label>`).join(""):`<p class="sub" style="margin:0">You’ve already taken every upgrade this tool knows about. Impressive.</p>`;
  $("planRes").innerHTML=pc.chosen.length?`With these ${pc.chosen.length} change${pc.chosen.length>1?"s":""}: <b>${est2.toFixed(1)}</b> &nbsp;(${fy(pc.net2-net)})`:"Tick an upgrade to see its effect.";
