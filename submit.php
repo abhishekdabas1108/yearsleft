@@ -1,7 +1,7 @@
 <?php
 /*
  * Years Left (yearsleft.sthyr.in) — receives feedback and email sign-ups.
- * Saves them to CSV files in ./data (blocked from public access) and
+ * Saves them to CSV files in domains/sthyr.in/yearsleft-data (outside the website) and
  * emails a copy to the address below. Download the CSVs from Hostinger's File Manager.
  */
 $NOTIFY_TO   = 'abhishek@sthyr.in';      // where notifications go ('' to switch off)
@@ -28,7 +28,10 @@ $d = json_decode($raw, true);
 if (!is_array($d)) out(400, ['ok' => false, 'error' => 'Bad request']);
 if (!empty($d['website'])) out(200, ['ok' => true]); // honeypot: silently ignore bots
 
-$dir = __DIR__ . '/data';
+// Keep data outside the website folders (domains/sthyr.in/yearsleft-data), so Git deploys
+// never touch it and it can never be opened from the web. Falls back to ./data if needed.
+$dir = dirname(__DIR__, 2) . '/yearsleft-data';
+if (!is_dir($dir) && !@mkdir($dir, 0750, true)) $dir = __DIR__ . '/data';
 if (!is_dir($dir)) {
     @mkdir($dir, 0750, true);
     @file_put_contents($dir . '/.htaccess', "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n");
