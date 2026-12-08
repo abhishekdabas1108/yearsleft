@@ -246,8 +246,8 @@ button{cursor:pointer}
    <div class="figs">
     <div><b id="fNet">—</b><span>Net impact</span></div>
     <div><b id="fRange">—</b><span>Plausible age range</span></div>
-    <div><b id="fGain">—</b><span>Could be won back</span></div>
-    <div><b id="fProt" style="color:var(--gainT)">—</b><span>Protected by your choices</span></div>
+    <div><b id="fGain">—</b><span id="fGainL">Realistically recoverable</span></div>
+    <div><b id="fProt" style="color:var(--gainT)">—</b><span>Added by your good habits</span></div>
    </div>
    <div class="acts"><button class="btn pri" id="bPdf">Download PDF report</button><button class="btn" id="bCopy">Copy summary</button></div>
    <p class="toast" id="toast" aria-live="polite"></p>
@@ -338,7 +338,7 @@ button{cursor:pointer}
   <h2>How the numbers are built</h2>
   <div><h3>From risk to years</h3><p>Each answer’s years come from published hazard ratios — how much more likely someone is to die in any year — converted with a standard rule: adult death rates double roughly every 8 years, so years ≈ ln(hazard ratio) ÷ 0.087. Smoking values are matched to directly observed losses.</p></div>
   <div><h3>No double counting</h3><ul><li>Half the weight penalty is returned when diabetes or blood pressure already cost 2+ years, because much of the harm of weight runs through them.</li><li>300+ minutes a week of activity offsets half the risk of long sitting.</li><li>Stress, working hours, social ties and purpose overlap: the worst counts fully, others at half, capped at −4.7 / +3 years.</li></ul></div>
-  <div><h3>Credit for good habits</h3><p>Some answers add years: an excellent diet, vigorous exercise, high fitness, a regular sleep schedule, screening, community or faith groups, a meditation practice, a strong sense of purpose, green space, a dog, coffee or green tea, and air purifiers. Gains are kept small where cause is unproven. “Protected” counts the years each answer saves compared with the worst answer to the same question.</p></div>
+  <div><h3>Credit for good habits</h3><p>Some answers add years: an excellent diet, vigorous exercise, high fitness, a regular sleep schedule, screening, community or faith groups, a meditation practice, a strong sense of purpose, green space, a dog, coffee or green tea, and air purifiers. Gains are kept small where cause is unproven. “Realistically recoverable” counts only what you could change: it leaves out city air, assumes quitting tobacco at your current age, and treats existing diabetes as controlled rather than gone.</p></div>
   <div><h3>Weighed, not copied</h3><p>Values sit between mainstream estimates and the contrarian evidence: walking and purpose gains are discounted for healthy-user bias; the air-pollution figure sits between the AQLI (about 8 years for Delhi-NCR) and GBD-based estimates (about 2).</p></div>
   <div><h3>Key sources</h3><ul>
    <li><a href="https://doi.org/10.1136/bmj.38142.554479.AE">Doll et al., BMJ 2004</a> · <a href="https://doi.org/10.1136/bmj.j5855">Hackshaw et al., BMJ 2018</a> — smoking</li>
@@ -367,7 +367,7 @@ const S=[
  {id:"move",c:"#19B37D",t:"Movement & rest",ic:"i-move",d:"Activity, sitting, strength and sleep"},
  {id:"mind",c:"#7B5CFA",t:"Mind & people",ic:"i-mind",d:"Stress, work hours, relationships, purpose, a dog"}];
 const Q=[
- {id:"tob",s:"hab",n:"Tobacco",g:"A",q:"Do you smoke or chew tobacco?",w:"‘Light’, ‘ultra’ and ‘strong’ brands carry the same risk. Quitting helps far more than cutting down.",o:[["Never used tobacco",0],["Quit 15+ years ago, or before age 35",-.5],["Quit 5–15 years ago",-1.5],["Quit less than 5 years ago",-3],["Chew tobacco / gutka / khaini daily, no smoking",-2.5],["Smoke occasionally, under 1 a day",-4.5],["Smoke 1–5 cigarettes or bidis a day",-5.5],["Smoke 6–10 a day",-7.5],["Smoke 11–20 a day",-10],["Smoke more than 20 a day",-11.5]]},
+ {id:"tob",s:"hab",n:"Tobacco",g:"A",q:"Do you smoke or chew tobacco?",w:"‘Light’, ‘ultra’ and ‘strong’ brands carry the same risk. Quitting helps far more than cutting down, and the earlier the better: quitting at 30, 40, 50 or 60 wins back about 10, 9, 6 or 3 years.",o:[["Never used tobacco",0],["Quit before age 35",-.5],["Quit at age 35–44",-1.5],["Quit at age 45–54",-3.5],["Quit at 55 or later",-5.5],["Chew tobacco / gutka / khaini daily, no smoking",-2.5],["Smoke occasionally, under 1 a day",-4.5],["Smoke 1–5 cigarettes or bidis a day",-5.5],["Smoke 6–10 a day",-7.5],["Smoke 11–20 a day",-10],["Smoke more than 20 a day",-11.5]]},
  {id:"alc",s:"hab",n:"Alcohol",g:"A/B",q:"How much do you drink? (1 peg = 30 ml spirits ≈ 10 g alcohol)",w:"No credit is given for ‘moderate’ drinking. Six or more pegs in one sitting counts as a binge.",o:[["None",0],["Up to 7 pegs a week, never more than 3 at a time",-.3],["8–14 pegs a week, no binges",-.5],["15–25 pegs a week",-1.5],["Binge: 6+ pegs in one sitting, at least weekly",-3],["More than 25 pegs a week",-4.5]]},
  {id:"diet",s:"hab",n:"Diet",g:"B",q:"How would you describe your diet?",w:"Good means vegetables and fruit daily, pulses or whole grains; fried food, sweets and processed meat rarely.",o:[["Excellent: plant-forward, nuts or pulses daily, almost no ultra-processed food",1],["Good",0],["Average",-1.5],["Poor: fried snacks, sweets or refined carbs most days, few vegetables",-3]]},
  {id:"cof",s:"hab",n:"Coffee / tea",g:"C",q:"Coffee or tea",w:"2–4 cups a day is linked to about 10–15% lower mortality in large cohorts; cause is not proven, so the credit is small.",o:[["2–4 cups of coffee or green tea a day",.5],["Occasionally or none",0],["More than 6 cups of strong coffee a day",0]]},
@@ -391,7 +391,7 @@ const Q=[
  {id:"pet",s:"mind",n:"Dog",g:"C",q:"Do you have a dog you walk?",w:"Dog owners had about 24% lower mortality in a meta-analysis; partly because healthier people get dogs, so the credit is small.",o:[["Yes, I own and walk a dog",.3],["No",0]]}];
 const SAMPLE={tob:0,alc:2,diet:2,cof:0,air:4,filt:1,nat:1,bmi:3,waist:1,dm:1,bp:1,ldl:1,prev:1,act:2,sit:2,str:2,slp:2,strs:2,hrs:1,soc:1,pur:1,pet:1};
 const BLANK={tob:0,alc:0,diet:1,cof:1,air:0,filt:0,nat:1,bmi:2,waist:0,dm:0,bp:0,ldl:0,prev:1,act:2,sit:0,str:1,slp:1,strs:1,hrs:0,soc:1,pur:1,pet:1};
-const KEY="yearsleft-v2";
+const KEY="yearsleft-v3";
 let st={a:Object.assign({},SAMPLE),age:45,ideal:85,sample:true};
 try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.a)st=Object.assign(st,sv)}catch(e){}
 let last=null;
@@ -415,8 +415,8 @@ function calc(A){
  const pa=Math.max(-4.7,Math.min(3,nw+.5*(ns-nw)+ps.reduce((a,k)=>a+Math.max(0,v[k]),0)));
  adj.push(["Mind overlap",pa-pr]);
  const net=raw+adj.reduce((a,x)=>a+x[1],0);
- const prot=Q.filter(q=>!q.m).map(q=>{const yy=v[q.id],wo=Math.min(...q.o.map(o=>o[1]));return[q,yy-wo,yy]});
- return{v,adj,net,prot};}
+ const goodAdd=Q.reduce((a,q)=>a+Math.max(0,v[q.id]),0);
+ return{v,adj,net,goodAdd};}
 
 const pct=a=>Math.min(100,Math.max(0,a));
 function drawRuler(age,est,ideal){
@@ -445,21 +445,26 @@ function confetti(n){if(matchMedia("(prefers-reduced-motion: reduce)").matches)r
  for(let i=0;i<n;i++)parts.push({x:innerWidth*(.3+Math.random()*.4),y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,r:Math.random()*6+4,c:cols[Math.random()*cols.length|0],a:Math.random()*6,s:(Math.random()-.5)*.3,life:0});
  if(fxOn)return;fxOn=true;const tick=()=>{x.clearRect(0,0,c.width,c.height);parts=parts.filter(p=>p.life<110&&p.y<c.height+20);parts.forEach(p=>{p.life++;p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-p.life/110);x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(parts.length)requestAnimationFrame(tick);else{fxOn=false;x.clearRect(0,0,c.width,c.height)}};requestAnimationFrame(tick)}
 
-const UP={tob:i=>i>=4?3:-1,air:()=>-1,dm:i=>i===1?0:i>=3?2:-1,bp:i=>i===1?0:i>=3?2:-1,ldl:i=>i===5?0:i>=1&&i<=3?4:-1};
-const ULBL={tob:"Quit tobacco now (the gain keeps growing for 15 years)",ldl:i=>i===5?"Get LDL tested and treat it if high":"Bring LDL into range with treatment"};
+const UP={tob:i=>i>=5?(st.age<35?1:st.age<45?2:st.age<55?3:4):-1,air:()=>-1,dm:i=>i===1?0:i>=3?2:-1,bp:i=>i===1?0:i>=3?2:-1,ldl:i=>i===5?0:i>=1&&i<=3?4:-1};
+const ULBL={tob:"Quit tobacco now (most of the extra risk fades within 10–15 years)",ldl:i=>i===5?"Get LDL tested and treat it if high":"Bring LDL into range with treatment"};
 function best(q,i){if(UP[q.id])return UP[q.id](i);let b=-1,bv=q.o[i][1];q.o.forEach((o,j)=>{if(q.m?o[1]<bv:o[1]>bv){bv=o[1];b=j}});return b}
-function upgrades(){const base=calc(st.a).net;return Q.map(q=>{const i=st.a[q.id]??0,t=best(q,i);if(t<0||t===i)return null;const g=calc(Object.assign({},st.a,{[q.id]:t})).net-base;if(g<.05)return null;const lb=ULBL[q.id]?(typeof ULBL[q.id]==="function"?ULBL[q.id](i):ULBL[q.id]):q.n+": "+q.o[t][0];return{q,t,g,lb}}).filter(Boolean).sort((x,y)=>y.g-x.g).slice(0,8)}
+function upgrades(all){const base=calc(st.a).net;const L=Q.map(q=>{const i=st.a[q.id]??0,t=best(q,i);if(t<0||t===i)return null;const g=calc(Object.assign({},st.a,{[q.id]:t})).net-base;if(g<.05)return null;const lb=ULBL[q.id]?(typeof ULBL[q.id]==="function"?ULBL[q.id](i):ULBL[q.id]):q.n+": "+q.o[t][0];return{q,t,g,lb}}).filter(Boolean).sort((x,y)=>y.g-x.g);return all?L:L.slice(0,8)}
+function recoverable(net){if(net>=0)return 0;const A=Object.assign({},st.a);Q.forEach(q=>{const i=st.a[q.id]??0,cur=q.o[i][1];let t=-1;
+ if(UP[q.id])t=UP[q.id](i);else if(q.m){t=q.o.reduce((b,o,j)=>o[1]<q.o[b][1]?j:b,i)}else if(cur<0){q.o.forEach((o,j)=>{if(o[1]<=0&&o[1]>cur&&(t<0||o[1]>q.o[t][1]))t=j})}
+ if(t>=0&&(q.m||q.o[t][1]>cur))A[q.id]=t});return Math.max(0,Math.min(-net,calc(A).net-net))}
+function doingRight(v){return Q.filter(q=>v[q.id]>=0).map(q=>{const wo=Math.min(0,...q.o.map(o=>q.m?-v.air*(1-o[1]):o[1]));return{q,v:v[q.id],avoid:-wo,score:v[q.id]>0?v[q.id]:-wo}}).filter(x=>x.score>.05).sort((a,b)=>b.score-a.score).slice(0,3)}
+const rightTxt=x=>x.v>0?`${fy(x.v)} · ${x.q.n}: ${x.q.o[st.a[x.q.id]][0]}`:`Avoiding up to ${fy(-x.avoid).replace("−","")} · ${x.q.n}: ${x.q.o[st.a[x.q.id]][0]}`;
 function planCalc(ups){const sel=st.plan||ups.slice(0,3).map(u=>u.q.id);const chosen=ups.filter(u=>sel.includes(u.q.id));const A2=Object.assign({},st.a);chosen.forEach(u=>A2[u.q.id]=u.t);return{sel,chosen,net2:calc(A2).net}}
 function render(){
  Q.forEach(q=>{const i=st.a[q.id]??0;const el=$(`${q.id}-${i}`);if(el)el.checked=true});
- const {v,adj,net,prot}=calc();
+ const {v,adj,net,goodAdd}=calc();
  Q.forEach(q=>q.o.forEach((o,i)=>{const yy=q.m?-v.air*(1-o[1]):o[1];const e=$(`y-${q.id}-${i}`);e.textContent=q.m&&o[1]===1?"no change":fy(yy);e.className="y "+cls(yy)}));
  const age=st.age,ideal=st.ideal,est=Math.max(age+1,ideal+net),lo=Math.max(age+1,ideal+(net<0?1.4:.6)*net),hi=Math.max(age+1,ideal+(net<0?.6:1.4)*net);
  countTo(est);$("net").textContent=fy(net)+" vs ideal habits";$("net").className="netpill "+(net<0?"neg":"pos");if(prevNet!==null&&net-prevNet>=.95&&!window.__applying)confetti(90);prevNet=net;
- $("fNet").textContent=fy(net);$("fNet").style.color=net<0?"var(--lossT)":"var(--gainT)";$("fRange").textContent=lo.toFixed(0)+"–"+hi.toFixed(0);$("fGain").textContent=fy(Math.max(0,-net)).replace("+","");
- const pt=prot.reduce((a,p)=>a+p[1],0);$("fProt").textContent=fy(pt).replace("+","");
- const gd=prot.filter(p=>p[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
- $("good").innerHTML=gd.length?gd.map(([q,p,yy])=>`<li><b>${fy(p).replace("+","")} protected</b> · ${q.n}: ${q.o[st.a[q.id]][0]}${yy>0?` <b>(${fy(yy)} bonus)</b>`:""}</li>`).join(""):"<li>Pick your answers to see your strengths.</li>";
+ $("fNet").textContent=fy(net);$("fNet").style.color=net<0?"var(--lossT)":"var(--gainT)";$("fRange").textContent=lo.toFixed(0)+"–"+hi.toFixed(0);const rec=recoverable(net);$("fGain").textContent=fy(rec).replace("+","");$("fGainL").textContent=net<0?`Realistically recoverable, of ${fy(-net).replace("+","")} lost`:"Nothing lost to recover";
+ const pt=goodAdd;$("fProt").textContent=fy(pt);
+ const gd=doingRight(v);
+ $("good").innerHTML=gd.length?gd.map(x=>{const t=rightTxt(x),k=t.indexOf(" · ");return`<li><b>${t.slice(0,k)}</b>${t.slice(k)}</li>`}).join(""):"<li>Every answer is currently costing some years. Start with your biggest lever.</li>";
  const lv=Q.map(q=>[q,v[q.id]]).filter(r=>r[1]<0).sort((a,b)=>a[1]-b[1]).slice(0,3);
  $("lev").innerHTML=lv.length?lv.map(([q,y])=>`<li><b>${fy(y)}</b> · ${q.n}: ${q.o[st.a[q.id]][0]}</li>`).join(""):"<li>Nothing left to fix.</li>";
  const tl=lv.length?lv[0][1]:0;
@@ -474,7 +479,7 @@ function render(){
  $("samplenote").style.display=st.sample?"":"none";
  drawRuler(age,est,ideal);drawGlass(age,est,ideal);
  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
- last={v,adj,net,prot,est,lo,hi,pt,lv,gd,age,ideal,pc,est2};
+ last={v,adj,net,est,lo,hi,pt,rec,lv,gd,age,ideal,pc,est2};
  return last;}
 
 document.addEventListener("change",e=>{const t=e.target;if(t.type==="radio"&&t.closest(".opts")){st.a[t.name]=+t.value;st.sample=false;st.plan=null;render();const o=t.closest(".opt");o.classList.remove("pop");void o.offsetWidth;o.classList.add("pop");const g=$("hg");g.classList.remove("wig");void g.getBoundingClientRect();g.classList.add("wig")}});
@@ -488,7 +493,7 @@ $("plan").addEventListener("change",e=>{const c=e.target;if(c.type!=="checkbox")
 $("bApply").addEventListener("click",()=>{window.__applying=true;const ups=upgrades(),pc=planCalc(ups);pc.chosen.forEach(u=>st.a[u.q.id]=u.t);st.plan=null;st.sample=false;render();$("toast").textContent=`Applied ${pc.chosen.length} change${pc.chosen.length>1?"s":""}. Your answers above have been updated.`;window.__applying=false;confetti(160)});
 $("bBlank").addEventListener("click",()=>{st.plan=null;st.a=Object.assign({},BLANK);st.sample=false;render();$("toast").textContent="Reset to neutral answers. Now pick yours."});
 $("bSample").addEventListener("click",()=>{st.plan=null;st.a=Object.assign({},SAMPLE);st.sample=true;render();$("toast").textContent="Sample answers loaded."});
-const summary=()=>{const r=render();return`My Years Left estimate: ${r.est.toFixed(1)} years (${fy(r.net)} vs ideal habits). My choices protect ${fy(r.pt).replace("+","")}. Biggest levers: ${r.lv.map(([q,y])=>q.n+" "+fy(y)).join(", ")||"none"}. Try it: yearsleft.sthyr.in`};
+const summary=()=>{const r=render();return`My Years Left estimate: ${r.est.toFixed(1)} years (${fy(r.net)} vs ideal habits). Good habits add ${fy(r.pt)}; ${fy(r.rec).replace("+","")} of the loss is realistically recoverable. Biggest levers: ${r.lv.map(([q,y])=>q.n+" "+fy(y)).join(", ")||"none"}. Try it: yearsleft.sthyr.in`};
 $("bCopy").addEventListener("click",async()=>{const txt=summary();try{await navigator.clipboard.writeText(txt);$("toast").textContent="Summary copied."}catch(e){$("toast").textContent=txt}});
 
 /* ---------- PDF report ---------- */
@@ -517,7 +522,7 @@ async function makePdf(){
  col(soft);d.setFontSize(7);for(let a=0;a<=100;a+=10){draw(soft);d.line(X(a),y+8,X(a),y+10);d.text(String(a),X(a),y+13,{align:"center"})}
  d.setFontSize(8);col(ink);d.text("Lived",L,y-1.5);col(gain);d.text("Years ahead",X(r.age)+1,y-1.5);col(r.net<0?loss:gold);if(X(hi)-X(lo)>8)d.text(r.net<0?"Lost to habits":"Gained",X(lo)+1,y-1.5);
  // key figures
- y=84;const boxes=[["Net impact",fyp(r.net)],["Could be won back",fyp(Math.max(0,-r.net)).replace("+","")],["Protected by your choices",fyp(r.pt).replace("+","")]],bw=(R-L-8)/3;
+ y=84;const boxes=[["Net impact vs ideal habits",fyp(r.net)],["Realistically recoverable",fyp(r.rec).replace("+","")],["Added by your good habits",fyp(r.pt)]],bw=(R-L-8)/3;
  boxes.forEach(([k,v2],i)=>{const bx=L+i*(bw+4);fill([248,246,241]);draw([220,216,204]);d.rect(bx,y,bw,18,"FD");col(ink);d.setFont("helvetica","bold");d.setFontSize(14);d.text(v2,bx+4,y+9);d.setFont("helvetica","normal");d.setFontSize(8);col(soft);d.text(k,bx+4,y+14.5)});
  // table
  y=112;col(ink);d.setFont("helvetica","bold");d.setFontSize(12);d.text("Every factor, in years",L,y);y+=4;
@@ -525,14 +530,14 @@ async function makePdf(){
  const rows=Q.map(q=>[q.n,q.o[st.a[q.id]][0],r.v[q.id]]).concat(r.adj.map(a=>[a[0],"Automatic overlap adjustment",a[1]]));
  const mx=Math.max(1,...rows.map(x=>Math.abs(x[2]))),bx0=R-48,bwid=30,mid=bx0+bwid/2;
  d.setFont("helvetica","normal");
- rows.forEach((rw,i)=>{if(i%2===0){fill([248,246,241]);d.rect(L,y,R-L,5.2,"F")}col(ink);d.setFontSize(8);d.text(asc(rw[0]),L+2,y+3.7);col(soft);d.text(d.splitTextToSize(asc(rw[1]),bx0-L-38)[0],L+34,y+3.7);
+ rows.forEach((rw,i)=>{if(i%2===0){fill([248,246,241]);d.rect(L,y,R-L,5.2,"F")}col(ink);d.setFontSize(8);d.text(asc(rw[0]),L+2,y+3.7);col(soft);{const sp=d.splitTextToSize(asc(rw[1]),bx0-L-38);d.text(sp[0]+(sp.length>1?"...":""),L+34,y+3.7)}
   draw([200,200,190]);d.line(mid,y+.6,mid,y+4.6);const w=Math.abs(rw[2])/mx*bwid/2;if(w>0.01){fill(rw[2]<0?loss:gain);d.rect(rw[2]<0?mid-w:mid,y+1.2,w,2.8,"F")}
   col(rw[2]<0?loss:rw[2]>0?gain:soft);d.setFont("helvetica","bold");d.text(Math.abs(rw[2])<.001?"0":fyp(rw[2]).replace(/ yrs?/,""),R-2,y+3.7,{align:"right"});d.setFont("helvetica","normal");y+=5.2});
  // strengths & levers
  y+=6;const half=(R-L-6)/2;
  const list=(x0,title,items,c)=>{let yy=y;col(c);d.setFont("helvetica","bold");d.setFontSize(11);d.text(title,x0,yy);yy+=5;d.setFont("helvetica","normal");d.setFontSize(8.5);col(ink);
   (items.length?items:["None"]).forEach(t=>{const ln=d.splitTextToSize(asc(t),half-4);fill(c);d.rect(x0,yy-2.6,1.2,ln.length*4,"F");d.text(ln,x0+3,yy);yy+=ln.length*4+2});return yy};
- const y1=list(L,"What you're doing right",r.gd.map(([q,p])=>`${fy(p).replace("+","")} protected - ${q.n}: ${q.o[st.a[q.id]][0]}`),gain);
+ const y1=list(L,"What you're doing right",r.gd.map(x=>rightTxt(x).replace(" · "," - ")),gain);
  const y2=list(L+half+6,"Your three biggest levers",r.lv.map(([q,yy])=>`${fy(yy)} - ${q.n}: ${q.o[st.a[q.id]][0]}`),loss);
  y=Math.max(y1,y2)+4;
  const pl=r.pc.chosen.length?r.pc.chosen:upgrades().slice(0,3);
