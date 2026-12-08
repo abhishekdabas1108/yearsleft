@@ -36,14 +36,19 @@ if (!is_dir($dir)) {
 }
 if (!is_writable($dir)) out(500, ['ok' => false, 'error' => 'Storage not available. Please try later.']);
 
-// simple rate limit: one submission per 15 seconds per visitor
-$ip = $_SERVER['REMOTE_ADDR'] ?? '0';
-$rl = $dir . '/rl_' . substr(hash('sha256', $ip . $SALT), 0, 16);
-if (file_exists($rl) && time() - filemtime($rl) < 15) out(429, ['ok' => false, 'error' => 'Please wait a few seconds and try again.']);
-@touch($rl);
+// light rate limit per visitor and per form. The site sits behind Hostinger's CDN,
+// so use the visitor's real address from the forwarding headers, not the CDN's.
+$ip = '';
+foreach (['HTTP_CF_CONNECTING_IP', 'HTTP_X_REAL_IP', 'HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR'] as $h) {
+    if (!empty($_SERVER[$h])) { $ip = trim(explode(',', $_SERVER[$h])[0]); break; }
+}
+$type = $d['type'] ?? '';
+$ua = substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 200);
+$rl = $dir . '/rl_' . substr(hash('sha256', $ip . '|' . $ua . '|' . $type . $SALT), 0, 16);
+if (file_exists($rl) && time() - filemtime($rl) < 5) out(429, ['ok' => false, 'error' => 'Please wait a few seconds and try again.']);
+function mark($rl) { @touch($rl); }   // only counted after a successful save
 
 $when = date('Y-m-d H:i:s');
-$type = $d['type'] ?? '';
 
 if ($type === 'feedback') {
     $rating  = (int)($d['rating'] ?? 0);
@@ -59,6 +64,7 @@ if ($type === 'feedback') {
     if ($new) fputcsv($fh, ['time', 'rating', 'feedback', 'result_summary']);
     fputcsv($fh, [$when, $rating ?: '', $comment, $result]);
     flock($fh, LOCK_UN); fclose($fh);
+    mark($rl);
     if ($NOTIFY_TO) {
         $body = "New Years Left feedback\n\nRating: " . ($rating ?: 'none') . "/5\nFeedback: " . ($comment ?: '-') . "\nResult: " . ($result ?: 'not attached') . "\nTime: $when\n";
         @mail($NOTIFY_TO, 'Years Left: new feedback' . ($rating ? " ($rating/5)" : ''), $body, "From: Years Left <$NOTIFY_FROM>\r\nContent-Type: text/plain; charset=utf-8");
@@ -81,6 +87,7 @@ if ($type === 'subscribe') {
     if ($new) fputcsv($fh, ['time', 'email', 'first_name', 'consent']);
     fputcsv($fh, [$when, $email, $name, 'yes - new STHYR tools']);
     flock($fh, LOCK_UN); fclose($fh);
+    mark($rl);
     if ($NOTIFY_TO) {
         @mail($NOTIFY_TO, 'Years Left: new sign-up', "New sign-up for STHYR tools\n\nEmail: $email\nName: " . ($name ?: '-') . "\nTime: $when\n", "From: Years Left <$NOTIFY_FROM>\r\nContent-Type: text/plain; charset=utf-8");
     }

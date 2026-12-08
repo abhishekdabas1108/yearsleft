@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Years Left · STHYR</title>
-<meta name="claude:search" content="An interactive life-expectancy calculator by STHYR: answer 19 questions on tobacco, alcohol, diet, coffee, air pollution, weight, blood sugar, blood pressure, cholesterol, activity, sleep, stress, social ties and purpose, and see the years each answer adds or removes. A live life ruler, hourglass and factor chart update as you choose; you can download a PDF report, send feedback and sign up for more tools. Also known as a longevity quiz or lifestyle risk calculator.">
+<meta name="claude:search" content="An interactive life-expectancy calculator by STHYR: answer 22 questions on tobacco, alcohol, diet, coffee, air pollution, green space, check-ups, pets, weight, blood sugar, blood pressure, cholesterol, activity, sleep, stress, social ties and purpose, and see the years each answer adds or removes. A live life ruler, hourglass and factor chart update as you choose; you can download a PDF report, send feedback and sign up for more tools. Also known as a longevity quiz or lifestyle risk calculator.">
 <meta name="description" content="How many years are your habits worth? A free, evidence-weighted lifespan calculator by STHYR.">
 <meta property="og:title" content="Years Left · How many years are your habits worth?">
-<meta property="og:description" content="19 questions. Every answer shows the years it adds or takes away. A free tool by STHYR.">
+<meta property="og:description" content="22 questions. Every answer shows the years it adds or takes away. A free tool by STHYR.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -93,7 +93,7 @@ button{cursor:pointer}
     <p class="eye">Lifespan · habits · evidence</p>
     <div class="rule"></div>
     <h1>How many years are your habits worth?</h1>
-    <p>Answer 19 short questions. Every answer shows the years it <em>adds</em> or takes away, and the gauge below redraws as you go.</p>
+    <p>Answer 22 short questions. Every answer shows the years it <em>adds</em> or takes away, and the gauge below redraws as you go.</p>
    </div>
    <div class="tot" aria-live="polite">
     <svg class="glass" viewBox="0 0 92 140" aria-hidden="true" id="hg"></svg>
@@ -177,6 +177,14 @@ button{cursor:pointer}
 .btn.pri{background:var(--gold);border-color:var(--gold);color:var(--night)}
 .btn.pri:hover{background:#cf9f58}
 .btn:disabled{opacity:.6;cursor:wait}
+.planbox{margin-top:20px;padding:16px;background:color-mix(in srgb,var(--gold) 9%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line))}
+.pl{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;font-size:14px}
+.pl:first-child{border-top:0}
+.pl input{width:20px;height:20px;margin-top:1px;accent-color:#BC8D48;flex:none}
+.pl .tx{flex:1}
+.pl .g{font-weight:600;color:var(--gainT);white-space:nowrap}
+.planres{margin-top:8px;padding:10px 12px;background:var(--night);color:var(--paperc);font-size:15px}
+.planres b{color:#e3bd7e;font-size:20px;white-space:nowrap}
 .toast{font-size:13px;color:var(--soft);min-height:1.4em;margin:8px 0 0}
 .mbar{display:none}
 @media(max-width:900px){.main .wrap{grid-template-columns:minmax(0,1fr)}.panel{position:static}.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:10px;padding:10px max(16px,5vw);background:var(--night);color:var(--paperc);font-weight:600;border-top:2px solid var(--gold)}.mbar a{color:var(--gold)}body{padding-bottom:64px}}
@@ -192,6 +200,13 @@ button{cursor:pointer}
    </div>
    <div class="acts"><button class="btn pri" id="bPdf">Download PDF report</button><button class="btn" id="bCopy">Copy summary</button></div>
    <p class="toast" id="toast" aria-live="polite"></p>
+   <div class="planbox">
+    <h3 style="margin-top:0">Add years: your best upgrades</h3>
+    <p class="sub" style="margin-bottom:10px">Tick changes to see what they’d do together. Your answers don’t change until you press Apply.</p>
+    <div id="plan"></div>
+    <div class="planres" id="planRes"></div>
+    <div class="acts" style="margin-top:10px"><button class="btn pri" id="bApply">Apply these changes</button></div>
+   </div>
    <h3>What you’re doing right</h3>
    <ol class="lev good" id="good"></ol>
    <h3>Your three biggest levers</h3>
@@ -272,8 +287,8 @@ button{cursor:pointer}
  <div class="wrap">
   <h2>How the numbers are built</h2>
   <div><h3>From risk to years</h3><p>Each answer’s years come from published hazard ratios — how much more likely someone is to die in any year — converted with a standard rule: adult death rates double roughly every 8 years, so years ≈ ln(hazard ratio) ÷ 0.087. Smoking values are matched to directly observed losses.</p></div>
-  <div><h3>No double counting</h3><ul><li>Half the weight penalty is returned when diabetes or blood pressure already cost 2+ years, because much of the harm of weight runs through them.</li><li>300+ minutes a week of activity offsets half the risk of long sitting.</li><li>Stress, working hours, social ties and purpose overlap: the worst counts fully, others at half, capped at −4.7 / +2.5 years.</li></ul></div>
-  <div><h3>Credit for good habits</h3><p>Some answers add years: an excellent diet, vigorous exercise, high fitness, volunteering or community roles, a strong sense of purpose, coffee or green tea, and air purifiers. Gains are kept small where cause is unproven. “Protected” counts the years each answer saves compared with the worst answer to the same question.</p></div>
+  <div><h3>No double counting</h3><ul><li>Half the weight penalty is returned when diabetes or blood pressure already cost 2+ years, because much of the harm of weight runs through them.</li><li>300+ minutes a week of activity offsets half the risk of long sitting.</li><li>Stress, working hours, social ties and purpose overlap: the worst counts fully, others at half, capped at −4.7 / +3 years.</li></ul></div>
+  <div><h3>Credit for good habits</h3><p>Some answers add years: an excellent diet, vigorous exercise, high fitness, a regular sleep schedule, screening, community or faith groups, a meditation practice, a strong sense of purpose, green space, a dog, coffee or green tea, and air purifiers. Gains are kept small where cause is unproven. “Protected” counts the years each answer saves compared with the worst answer to the same question.</p></div>
   <div><h3>Weighed, not copied</h3><p>Values sit between mainstream estimates and the contrarian evidence: walking and purpose gains are discounted for healthy-user bias; the air-pollution figure sits between the AQLI (about 8 years for Delhi-NCR) and GBD-based estimates (about 2).</p></div>
   <div><h3>Key sources</h3><ul>
    <li><a href="https://doi.org/10.1136/bmj.38142.554479.AE">Doll et al., BMJ 2004</a> · <a href="https://doi.org/10.1136/bmj.j5855">Hackshaw et al., BMJ 2018</a> — smoking</li>
@@ -297,10 +312,10 @@ button{cursor:pointer}
 {
 const S=[
  {id:"hab",t:"Habits",ic:"i-hab",d:"Tobacco, alcohol and food"},
- {id:"air",t:"Air you breathe",ic:"i-air",d:"Outdoor pollution and indoor filtering"},
- {id:"body",t:"Body & numbers",ic:"i-body",d:"Weight, sugar, pressure, cholesterol"},
+ {id:"air",t:"Air & surroundings",ic:"i-air",d:"Pollution, indoor filtering and green space"},
+ {id:"body",t:"Body & numbers",ic:"i-body",d:"Weight, sugar, pressure, cholesterol, check-ups"},
  {id:"move",t:"Movement & rest",ic:"i-move",d:"Activity, sitting, strength and sleep"},
- {id:"mind",t:"Mind & people",ic:"i-mind",d:"Stress, work hours, relationships, purpose"}];
+ {id:"mind",t:"Mind & people",ic:"i-mind",d:"Stress, work hours, relationships, purpose, a dog"}];
 const Q=[
  {id:"tob",s:"hab",n:"Tobacco",g:"A",q:"Do you smoke or chew tobacco?",w:"‘Light’, ‘ultra’ and ‘strong’ brands carry the same risk. Quitting helps far more than cutting down.",o:[["Never used tobacco",0],["Quit 15+ years ago, or before age 35",-.5],["Quit 5–15 years ago",-1.5],["Quit less than 5 years ago",-3],["Chew tobacco / gutka / khaini daily, no smoking",-2.5],["Smoke occasionally, under 1 a day",-4.5],["Smoke 1–5 cigarettes or bidis a day",-5.5],["Smoke 6–10 a day",-7.5],["Smoke 11–20 a day",-10],["Smoke more than 20 a day",-11.5]]},
  {id:"alc",s:"hab",n:"Alcohol",g:"A/B",q:"How much do you drink? (1 peg = 30 ml spirits ≈ 10 g alcohol)",w:"No credit is given for ‘moderate’ drinking. Six or more pegs in one sitting counts as a binge.",o:[["None",0],["Up to 7 pegs a week, never more than 3 at a time",-.3],["8–14 pegs a week, no binges",-.5],["15–25 pegs a week",-1.5],["Binge: 6+ pegs in one sitting, at least weekly",-3],["More than 25 pegs a week",-4.5]]},
@@ -308,22 +323,25 @@ const Q=[
  {id:"cof",s:"hab",n:"Coffee / tea",g:"C",q:"Coffee or tea",w:"2–4 cups a day is linked to about 10–15% lower mortality in large cohorts; cause is not proven, so the credit is small.",o:[["2–4 cups of coffee or green tea a day",.5],["Occasionally or none",0],["More than 6 cups of strong coffee a day",0]]},
  {id:"air",s:"air",n:"Air pollution",g:"B",q:"Yearly average PM2.5 where you live (µg/m³)",w:"Check your city’s annual average on aqi.in or IQAir. Delhi-NCR is typically 85–105.",o:[["Below 15: clean air",-.5],["15–40",-1.5],["40–60",-2.5],["60–80",-3.5],["80–100: e.g., Delhi-NCR, Gurgaon",-4.5],["Above 100",-5.5]]},
  {id:"filt",s:"air",n:"Air purifiers",g:"B",m:1,q:"How much of your day is spent in purified air?",w:"The years shown are what you win back from the pollution answer above.",o:[["Little or none",1],["Purifier in the bedroom at night",.8],["Purifiers at home and office, windows mostly shut",.55]]},
+ {id:"nat",s:"air",n:"Nature time",g:"C",q:"Time in parks or green spaces",w:"Greener surroundings are linked to about 10% lower mortality; a small credit, as this is an association.",o:[["2+ hours a week in parks or green spaces",.3],["Less than that",0]]},
  {id:"bmi",s:"body",n:"Weight (BMI)",g:"A",q:"Your body-mass index",w:"Lowest risk is at BMI 20–25. Use the helper to work yours out.",o:[["Below 18.5",-3.5],["18.5–20",-1],["20–25",0],["25–27.5",-.8],["27.5–30",-2],["30–35",-4],["35–40",-7.5],["40 or above",-9]]},
  {id:"waist",s:"body",n:"Waist",g:"B",q:"Waist size",w:"South Asians carry risk at lower weight, so belly fat counts separately.",o:[["Under 90 cm (men) / 80 cm (women)",0],["Above 90 cm (men) / 80 cm (women)",-1]]},
  {id:"dm",s:"body",n:"Blood sugar",g:"A/B",q:"Blood sugar (HbA1c)",w:"Diabetes from age 50 costs about 6 years on average; good control wins much of it back.",o:[["No diabetes, below 5.7%",0],["Prediabetes, 5.7–6.4%",-.5],["Diabetes, below 7%",-2],["Diabetes, 7–8%",-3.5],["Diabetes above 8%, untreated or never checked",-6]]},
  {id:"bp",s:"body",n:"Blood pressure",g:"A",q:"Blood pressure",w:"Untreated high blood pressure at 50 is linked to about 5 fewer years.",o:[["Below 130/80",0],["130–139 / 80–89, untreated",-1],["140/90+, treated and controlled",-1],["140/90+, untreated or uncontrolled",-4],["160/100+, untreated",-6]]},
  {id:"ldl",s:"body",n:"LDL cholesterol",g:"B",q:"LDL cholesterol (mg/dL)",w:"Modest on its own unless very high or combined with other risks.",o:[["Below 130",0],["130–159, untreated",-.5],["160–189, untreated",-1.5],["190 or higher, untreated",-3],["High, but on a statin and in range",-.5],["Don’t know / never tested",-1]]},
+ {id:"prev",s:"body",n:"Check-ups",g:"B/C",q:"Preventive check-ups and screening",w:"Targeted screening (e.g., colon cancer from 45) saves lives; general check-ups alone show little benefit, so the credit is small.",o:[["Yearly BP, sugar and lipid checks plus cancer screening for my age; problems treated",.5],["Occasional check-ups, or rarely",0]]},
  {id:"act",s:"move",n:"Activity",g:"B",q:"Brisk walking or similar, minutes per week",w:"Observational gains are discounted for genetic and healthy-user bias.",o:[["300 or more, including some vigorous exercise (running, sport, cycling hard)",1],["300 or more",.5],["150–299",0],["75–149",-1],["Under 75",-2],["Almost none",-3]]},
  {id:"sit",s:"move",n:"Sitting",g:"B/C",q:"Sitting per day (work, screens, commute)",w:"300+ minutes of weekly activity offsets about half of this.",o:[["Under 6 hours",0],["6–8 hours",-.3],["8–10 hours",-.8],["More than 10 hours",-1.5]]},
  {id:"str",s:"move",n:"Strength",g:"B",q:"Muscle strength and fitness",w:"Grip strength and fitness are among the strongest predictors of survival.",o:[["Strength training 2+ times a week and high fitness (e.g., can run 5 km)",1],["Strength training 2+ times a week; 4 floors of stairs with ease",0],["Some strength training, or average fitness",-.5],["None; stairs or getting up from the floor are hard",-2]]},
- {id:"slp",s:"move",n:"Sleep",g:"B/C",q:"Sleep",w:"Loud snoring with daytime sleepiness can mean untreated sleep apnoea.",o:[["7–8 hours, wake refreshed",0],["6–7 hours",-.5],["Under 6 hours most nights",-1.5],["Over 9 hours most nights",-1],["Loud snoring + daytime sleepiness, not checked",-2]]},
- {id:"strs",s:"mind",n:"Stress",g:"B/C",q:"Chronic stress",w:"The clearest risk is job strain in people who already have heart disease or diabetes.",o:[["Low",0],["Moderate, manageable",-.5],["High most of the time",-1.8],["High, and I have heart disease, diabetes or a past stroke",-4]]},
+ {id:"slp",s:"move",n:"Sleep",g:"B/C",q:"Sleep",w:"Regular sleepers live longer in large cohorts. Loud snoring with daytime sleepiness can mean untreated sleep apnoea.",o:[["7–8 hours on a regular schedule (same bed and wake time, ±30 min)",.5],["7–8 hours, wake refreshed",0],["6–7 hours",-.5],["Under 6 hours most nights",-1.5],["Over 9 hours most nights",-1],["Loud snoring + daytime sleepiness, not checked",-2]]},
+ {id:"strs",s:"mind",n:"Stress",g:"B/C",q:"Chronic stress",w:"The clearest risk is job strain in people who already have heart disease or diabetes.",o:[["Low, with a regular practice (meditation, yoga or prayer)",.3],["Low",0],["Moderate, manageable",-.5],["High most of the time",-1.8],["High, and I have heart disease, diabetes or a past stroke",-4]]},
  {id:"hrs",s:"mind",n:"Work hours",g:"B",q:"Working hours per week",w:"WHO/ILO: 55+ hours raises stroke risk by about a third.",o:[["48 or fewer",0],["49–54",-.5],["55 or more",-1.3]]},
- {id:"soc",s:"mind",n:"Social ties",g:"B/C",q:"Relationships and contact",w:"Being isolated matters more than feeling lonely. Volunteering and community roles are linked to lower mortality.",o:[["Close relationships, and active in community or volunteering",.5],["Close relationships, regular contact",0],["Moderate contact",-.5],["Feel lonely although people are around",-.9],["Isolated: live alone, rarely see friends or family",-2.7]]},
- {id:"pur",s:"mind",n:"Purpose",g:"C",q:"Sense of purpose and optimism",w:"Real but modest; partly because good health makes purpose easier.",o:[["Strong purpose, generally optimistic",1.5],["Mixed / neutral",0],["Little purpose, or generally pessimistic",-1.5]]}];
-const SAMPLE={tob:0,alc:2,diet:2,cof:0,air:4,filt:1,bmi:3,waist:1,dm:1,bp:1,ldl:1,act:2,sit:2,str:2,slp:1,strs:1,hrs:1,soc:1,pur:1};
-const BLANK={tob:0,alc:0,diet:1,cof:1,air:0,filt:0,bmi:2,waist:0,dm:0,bp:0,ldl:0,act:2,sit:0,str:1,slp:0,strs:0,hrs:0,soc:1,pur:1};
-const KEY="yearsleft-v1";
+ {id:"soc",s:"mind",n:"Social ties",g:"B/C",q:"Relationships and contact",w:"Being isolated matters more than feeling lonely. Regular community, faith or volunteer groups are linked to 20–30% lower mortality.",o:[["Close relationships, plus a regular community, faith or volunteer group",.8],["Close relationships, regular contact",0],["Moderate contact",-.5],["Feel lonely although people are around",-.9],["Isolated: live alone, rarely see friends or family",-2.7]]},
+ {id:"pur",s:"mind",n:"Purpose",g:"C",q:"Sense of purpose and optimism",w:"Real but modest; partly because good health makes purpose easier.",o:[["Strong purpose, generally optimistic",1.5],["Mixed / neutral",0],["Little purpose, or generally pessimistic",-1.5]]},
+ {id:"pet",s:"mind",n:"Dog",g:"C",q:"Do you have a dog you walk?",w:"Dog owners had about 24% lower mortality in a meta-analysis; partly because healthier people get dogs, so the credit is small.",o:[["Yes, I own and walk a dog",.3],["No",0]]}];
+const SAMPLE={tob:0,alc:2,diet:2,cof:0,air:4,filt:1,nat:1,bmi:3,waist:1,dm:1,bp:1,ldl:1,prev:1,act:2,sit:2,str:2,slp:2,strs:2,hrs:1,soc:1,pur:1,pet:1};
+const BLANK={tob:0,alc:0,diet:1,cof:1,air:0,filt:0,nat:1,bmi:2,waist:0,dm:0,bp:0,ldl:0,prev:1,act:2,sit:0,str:1,slp:1,strs:1,hrs:0,soc:1,pur:1,pet:1};
+const KEY="yearsleft-v2";
 let st={a:Object.assign({},SAMPLE),age:45,ideal:85,sample:true};
 try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.a)st=Object.assign(st,sv)}catch(e){}
 let last=null;
@@ -337,14 +355,14 @@ $("qs").innerHTML=S.map(s=>`<section class="sec" id="s-${s.id}"><div class="sh">
  (q.id==="bmi"?`<div class="bmi"><label for="bh">Height cm</label><input id="bh" type="number" value="175" min="120" max="220"><label for="bw">Weight kg</label><input id="bw" type="number" value="78" min="30" max="250"><span>BMI <b id="bv">—</b></span></div>`:"")+
  `<div class="opts">`+q.o.map((o,i)=>`<label class="opt"><input type="radio" name="${q.id}" value="${i}" id="${q.id}-${i}"><span class="t">${o[0]}</span><span class="y" id="y-${q.id}-${i}"></span></label>`).join("")+`</div></div>`).join("")+`</section>`).join("");
 
-function calc(){
- const v={};Q.forEach(q=>{const o=q.o[st.a[q.id]]||q.o[0];v[q.id]=q.m?-v.air*(1-o[1]):o[1]});
+function calc(A){
+ A=A||st.a;const v={};Q.forEach(q=>{const o=q.o[A[q.id]]||q.o[0];v[q.id]=q.m?-v.air*(1-o[1]):o[1]});
  const raw=Object.values(v).reduce((a,b)=>a+b,0);
  const adj=[];
  adj.push(["Weight overlap",Math.min(v.dm,v.bp)<=-2&&(v.bmi+v.waist)<0?-.5*(v.bmi+v.waist):0]);
  adj.push(["Sitting offset",v.act>0&&v.sit<0?-.5*v.sit:0]);
  const ps=["strs","hrs","soc","pur"],pr=ps.reduce((a,k)=>a+v[k],0),ng=ps.map(k=>Math.min(0,v[k])),ns=ng.reduce((a,b)=>a+b,0),nw=Math.min(...ng);
- const pa=Math.max(-4.7,Math.min(2.5,nw+.5*(ns-nw)+ps.reduce((a,k)=>a+Math.max(0,v[k]),0)));
+ const pa=Math.max(-4.7,Math.min(3,nw+.5*(ns-nw)+ps.reduce((a,k)=>a+Math.max(0,v[k]),0)));
  adj.push(["Mind overlap",pa-pr]);
  const net=raw+adj.reduce((a,x)=>a+x[1],0);
  const prot=Q.filter(q=>!q.m).map(q=>{const yy=v[q.id],wo=Math.min(...q.o.map(o=>o[1]));return[q,yy-wo,yy]});
@@ -375,6 +393,11 @@ function drawGlass(age,est,ideal){
  ${f>0.02?`<line x1="46" y1="68" x2="46" y2="122" stroke="#e3bd7e" stroke-width="2" stroke-dasharray="3 5"/>`:""}
  <path d="M20 14c2 18 14 30 20 46" stroke="url(#glass)" stroke-width="5" fill="none" stroke-linecap="round"/>`;}
 
+const UP={tob:i=>i>=4?3:-1,air:()=>-1,dm:i=>i===1?0:i>=3?2:-1,bp:i=>i===1?0:i>=3?2:-1,ldl:i=>i===5?0:i>=1&&i<=3?4:-1};
+const ULBL={tob:"Quit tobacco now (the gain keeps growing for 15 years)",ldl:i=>i===5?"Get LDL tested and treat it if high":"Bring LDL into range with treatment"};
+function best(q,i){if(UP[q.id])return UP[q.id](i);let b=-1,bv=q.o[i][1];q.o.forEach((o,j)=>{if(q.m?o[1]<bv:o[1]>bv){bv=o[1];b=j}});return b}
+function upgrades(){const base=calc(st.a).net;return Q.map(q=>{const i=st.a[q.id]??0,t=best(q,i);if(t<0||t===i)return null;const g=calc(Object.assign({},st.a,{[q.id]:t})).net-base;if(g<.05)return null;const lb=ULBL[q.id]?(typeof ULBL[q.id]==="function"?ULBL[q.id](i):ULBL[q.id]):q.n+": "+q.o[t][0];return{q,t,g,lb}}).filter(Boolean).sort((x,y)=>y.g-x.g).slice(0,8)}
+function planCalc(ups){const sel=st.plan||ups.slice(0,3).map(u=>u.q.id);const chosen=ups.filter(u=>sel.includes(u.q.id));const A2=Object.assign({},st.a);chosen.forEach(u=>A2[u.q.id]=u.t);return{sel,chosen,net2:calc(A2).net}}
 function render(){
  Q.forEach(q=>{const i=st.a[q.id]??0;const el=$(`${q.id}-${i}`);if(el)el.checked=true});
  const {v,adj,net,prot}=calc();
@@ -392,21 +415,27 @@ function render(){
  $("mTxt").textContent=`Estimate ${est.toFixed(1)} · ${fy(net)}`;
  const rows=Q.map(q=>[q.n,v[q.id]]).concat(adj);const mx=Math.max(1,...rows.map(r=>Math.abs(r[1])));
  $("bars").innerHTML=rows.map(([n,y])=>{const w=Math.abs(y)/mx*50;const z=Math.abs(y)<.001;return`<div class="br"><span>${n}</span><span class="tr">${z?`<span class="zd" title="No impact"></span>`:`<span class="bx" style="left:${y<0?50-w:50}%;width:${w}%;background:${y<0?"var(--loss)":"var(--gain)"}"></span>`}</span><span class="v" style="color:${z?"var(--soft)":y<0?"var(--lossT)":"var(--gainT)"}">${z?"0":fy(y).replace(/ yrs?/,"")}</span></div>`}).join("");
+ const ups=upgrades(),pc=planCalc(ups),est2=Math.max(age+1,ideal+pc.net2);
+ $("plan").innerHTML=ups.length?ups.map(u=>`<label class="pl"><input type="checkbox" data-id="${u.q.id}" ${pc.sel.includes(u.q.id)?"checked":""}><span class="tx">${u.lb}</span><span class="g">${fy(u.g)}</span></label>`).join(""):`<p class="sub" style="margin:0">You’ve already taken every upgrade this tool knows about. Impressive.</p>`;
+ $("planRes").innerHTML=pc.chosen.length?`With these ${pc.chosen.length} change${pc.chosen.length>1?"s":""}: <b>${est2.toFixed(1)}</b> &nbsp;(${fy(pc.net2-net)})`:"Tick an upgrade to see its effect.";
+ $("bApply").style.display=pc.chosen.length?"":"none";
  $("samplenote").style.display=st.sample?"":"none";
  drawRuler(age,est,ideal);drawGlass(age,est,ideal);
  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
- last={v,adj,net,prot,est,lo,hi,pt,lv,gd,age,ideal};
+ last={v,adj,net,prot,est,lo,hi,pt,lv,gd,age,ideal,pc,est2};
  return last;}
 
-document.addEventListener("change",e=>{const t=e.target;if(t.type==="radio"&&t.closest(".opts")){st.a[t.name]=+t.value;st.sample=false;render()}});
+document.addEventListener("change",e=>{const t=e.target;if(t.type==="radio"&&t.closest(".opts")){st.a[t.name]=+t.value;st.sample=false;st.plan=null;render()}});
 $("inAge").value=st.age;$("inIdeal").value=st.ideal;$("idealV").textContent=st.ideal;
 $("inAge").addEventListener("input",e=>{const n=+e.target.value;if(n>=18&&n<=99){st.age=n;render()}});
 $("inIdeal").addEventListener("input",e=>{st.ideal=+e.target.value;$("idealV").textContent=st.ideal;render()});
 function bmi(){const h=+$("bh").value/100,w=+$("bw").value;if(h>1&&w>20){const b=w/h/h;$("bv").textContent=b.toFixed(1);const cuts=[18.5,20,25,27.5,30,35,40];let i=0;while(i<cuts.length&&b>=cuts[i])i++;st.a.bmi=i;st.sample=false;render()}}
 {const h=+$("bh").value/100,w=+$("bw").value;$("bv").textContent=(w/h/h).toFixed(1)}
 $("bh").addEventListener("input",bmi);$("bw").addEventListener("input",bmi);
-$("bBlank").addEventListener("click",()=>{st.a=Object.assign({},BLANK);st.sample=false;render();$("toast").textContent="Reset to neutral answers. Now pick yours."});
-$("bSample").addEventListener("click",()=>{st.a=Object.assign({},SAMPLE);st.sample=true;render();$("toast").textContent="Sample answers loaded."});
+$("plan").addEventListener("change",e=>{const c=e.target;if(c.type!=="checkbox")return;const ups=upgrades();let sel=st.plan||ups.slice(0,3).map(u=>u.q.id);sel=c.checked?[...new Set([...sel,c.dataset.id])]:sel.filter(x=>x!==c.dataset.id);st.plan=sel;render()});
+$("bApply").addEventListener("click",()=>{const ups=upgrades(),pc=planCalc(ups);pc.chosen.forEach(u=>st.a[u.q.id]=u.t);st.plan=null;st.sample=false;render();$("toast").textContent=`Applied ${pc.chosen.length} change${pc.chosen.length>1?"s":""}. Your answers above have been updated.`});
+$("bBlank").addEventListener("click",()=>{st.plan=null;st.a=Object.assign({},BLANK);st.sample=false;render();$("toast").textContent="Reset to neutral answers. Now pick yours."});
+$("bSample").addEventListener("click",()=>{st.plan=null;st.a=Object.assign({},SAMPLE);st.sample=true;render();$("toast").textContent="Sample answers loaded."});
 const summary=()=>{const r=render();return`My Years Left estimate: ${r.est.toFixed(1)} years (${fy(r.net)} vs ideal habits). My choices protect ${fy(r.pt).replace("+","")}. Biggest levers: ${r.lv.map(([q,y])=>q.n+" "+fy(y)).join(", ")||"none"}. Try it: yearsleft.sthyr.in`};
 $("bCopy").addEventListener("click",async()=>{const txt=summary();try{await navigator.clipboard.writeText(txt);$("toast").textContent="Summary copied."}catch(e){$("toast").textContent=txt}});
 
@@ -454,11 +483,16 @@ async function makePdf(){
  const y1=list(L,"What you're doing right",r.gd.map(([q,p])=>`${fy(p).replace("+","")} protected - ${q.n}: ${q.o[st.a[q.id]][0]}`),gain);
  const y2=list(L+half+6,"Your three biggest levers",r.lv.map(([q,yy])=>`${fy(yy)} - ${q.n}: ${q.o[st.a[q.id]][0]}`),loss);
  y=Math.max(y1,y2)+4;
+ const pl=r.pc.chosen.length?r.pc.chosen:upgrades().slice(0,3);
+ if(pl.length){if(y>238){d.addPage();y=20}
+  col(gold);d.setFont("helvetica","bold");d.setFontSize(11);d.text(r.pc.chosen.length?"Your plan to add years":"Suggested upgrades to add years",L,y);y+=5;d.setFont("helvetica","normal");d.setFontSize(8.5);
+  pl.forEach(u=>{const ln=d.splitTextToSize(asc(u.lb),R-L-26);fill(gold);d.rect(L,y-2.6,1.2,ln.length*4,"F");col(ink);d.text(ln,L+3,y);col(gain);d.setFont("helvetica","bold");d.text(fyp(u.g),R,y,{align:"right"});d.setFont("helvetica","normal");y+=ln.length*4+2});
+  if(r.pc.chosen.length){col(ink);d.setFont("helvetica","bold");d.text(`With these changes: estimated age ${r.est2.toFixed(1)} (${fyp(r.pc.net2-r.net)})`,L+3,y+1);d.setFont("helvetica","normal");y+=7}else y+=2}
  if(y>272){d.addPage();y=20}
  col(soft);d.setFontSize(7.5);
  const note="How it works: each answer's years come from published hazard ratios (years ~ ln(HR) / 0.087), weighed between mainstream and contrarian evidence, with automatic adjustments so overlapping factors are not counted twice. This is an educational estimate from population averages in mostly observational studies. It is not a forecast for any one person and not medical advice; discuss health decisions with a doctor.";
  d.text(d.splitTextToSize(note,R-L),L,y);
- fill(night);d.rect(0,285,W,12,"F");col(paper);d.setFontSize(8);d.text("Made with Years Left by STHYR  |  yearsleft.sthyr.in",M,292);col(gold);d.textWithLink("Explore STHYR: sthyr.in",W-M,292,{align:"right",url:"https://sthyr.in"});
+ for(let pg=1;pg<=d.getNumberOfPages();pg++){d.setPage(pg);fill(night);d.rect(0,285,W,12,"F");col(paper);d.setFontSize(8);d.text("Made with Years Left by STHYR  |  yearsleft.sthyr.in",M,292);col(gold);d.textWithLink("Explore STHYR: sthyr.in",W-M,292,{align:"right",url:"https://sthyr.in"})}
  d.save(`Years-Left-report-${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}.pdf`);
  $("toast").textContent="Your PDF report has been downloaded.";b.disabled=false;b.textContent="Download PDF report";}
 $("bPdf").addEventListener("click",makePdf);
@@ -469,7 +503,7 @@ $("stars").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" aria-pressed="fal
 $("stars").addEventListener("click",e=>{const bt=e.target.closest("button");if(!bt)return;rating=+bt.dataset.n;[...$("stars").children].forEach(x=>x.setAttribute("aria-pressed",+x.dataset.n<=rating?"true":"false"))});
 async function send(payload,btn,msg,okText){
  btn.disabled=true;msg.className="msg";msg.textContent="Sending…";
- try{const res=await fetch("submit.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const j=await res.json().catch(()=>({}));
+ try{const post=()=>fetch("submit.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});let res=await post();if(res.status===429){msg.textContent="One moment…";await new Promise(r=>setTimeout(r,5500));res=await post()}const j=await res.json().catch(()=>({}));
   if(res.ok&&j.ok){msg.className="msg ok";msg.textContent=okText;return true}
   msg.className="msg err";msg.textContent=j.error||"Something went wrong. Please try again in a minute.";}
  catch(e){msg.className="msg err";msg.textContent="Couldn’t reach the server. Please try again later."}
